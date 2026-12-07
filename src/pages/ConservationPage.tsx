@@ -23,7 +23,7 @@ const ConservationPage = () => {
         <Navigation />
 
         <main className="pt-16">
-          <PageHero image={conservationHero.url} title={<>Where birds thrive,<br />communities flourish.</>} subtitle="Every trail we walk supports the rangers, guides, and villages that keep Cambodia's wild places wild." imageAlt="Conservation in Cambodia" />
+          <PageHero image={conservationHero.url} title={<>Where birds thrive,<br />communities flourish.</>} subtitle="Every walk we take with you helps the rangers and villagers who look after Cambodia's wild places." imageAlt="Conservation in Cambodia" />
 
           {/* STATS BAND */}
           <section className="bg-primary text-primary-foreground">
@@ -58,13 +58,12 @@ const ConservationPage = () => {
                     Responsible tourism that lifts local lives.
                   </h2>
                   <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-5">
-                    At Pearaing Birding Trails, protecting nature goes hand in hand with supporting the people
-                    who live closest to it. Our programs create steady income for villages bordering Cambodia's
-                    last great forests and wetlands.
+                    For us, looking after birds means looking after the people who live next to them. When villages
+                    near the forests and wetlands earn a steady living from visitors, they have good reason to protect them.
                   </p>
                   <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-                    By staying in community lodges, hiring local guides, and buying locally made goods, our
-                    guests turn every visit into a vote for conservation.
+                    So we stay in community lodges, work with local guides and buy from local makers. It's simple,
+                    and it makes a real difference.
                   </p>
                 </div>
               </div>
@@ -94,12 +93,12 @@ const ConservationPage = () => {
                     Community-run projects, protected for generations.
                   </h2>
                   <p className="text-base sm:text-lg text-primary-foreground/85 leading-relaxed mb-5">
-                    We help establish sustainably funded ecotourism projects managed by local communities across
-                    Cambodia — offering alternatives to hunting and logging within protected areas.
+                    We help villages set up and run their own ecotourism projects, so people inside protected
+                    areas can earn money without hunting or cutting trees.
                   </p>
                   <p className="text-base sm:text-lg text-primary-foreground/85 leading-relaxed">
-                    When you travel with us, you are not only discovering amazing wildlife — you are helping
-                    protect it.
+                    So when you come birding with us, you're not just seeing the birds. You're helping
+                    keep them here.
                   </p>
                 </div>
               </div>
@@ -149,7 +148,7 @@ const ConservationPage = () => {
                 Travel that gives back.
               </h2>
               <p className="text-base sm:text-lg text-primary-foreground/85 mb-10 leading-relaxed">
-                Join a small-group birding journey and become part of Cambodia's conservation story.
+                Come birding with us in a small group and help keep these birds flying.
               </p>
               <a
                 href="/contact"

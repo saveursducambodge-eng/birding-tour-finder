@@ -98,7 +98,7 @@ const ItinerariesPage = () => {
     <div className="min-h-screen bg-gradient-to-br from-sage-light to-nature-earth/20">
       <Navigation />
 
-      <div className="pt-16"><PageHero image={bengalFloricanHero} title="View Itineraries" subtitle="Suggested birding trips from a single day to a full month across Cambodia" imageAlt="Bengal Florican in grassland" /></div>
+      <div className="pt-16"><PageHero image={bengalFloricanHero} title="View Itineraries" subtitle="Ideas for birding trips in Cambodia, from one day to a whole month" imageAlt="Bengal Florican in grassland" /></div>
 
       {/* Intro */}
       <section className="py-12 sm:py-16 lg:py-20 px-4 max-w-6xl mx-auto">
@@ -110,7 +110,7 @@ const ItinerariesPage = () => {
             Plan Your Trip
           </h2>
           <p className="text-base sm:text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
-            From a quick morning outing to a full month exploring Cambodia's wildest corners, choose a suggested itinerary that matches your time and target species. Every itinerary is fully customisable.
+            Have one morning or a whole month? Pick the trip that fits your time and the birds you're after. We're happy to change any of them to suit you.
           </p>
         </div>
 

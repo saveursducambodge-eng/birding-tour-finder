@@ -26,7 +26,7 @@ const YoungBirdClubPage = () => {
         <Navigation />
 
         <main className="pt-16">
-          <PageHero image={youngBirdClubImage.url} title="Young Bird Club" subtitle="Inspiring Cambodia’s next generation of nature lovers through fun, hands-on birding experiences." imageAlt="Young birders with a guide watching waterbirds in a Cambodian wetland" />
+          <PageHero image={youngBirdClubImage.url} title="Young Bird Club" subtitle="Getting Cambodian kids outside, looking at birds and having fun." imageAlt="Young birders with a guide watching waterbirds in a Cambodian wetland" />
 
           {/* INTRO */}
           <section className="container mx-auto px-6 py-16 sm:py-24">
@@ -37,13 +37,13 @@ const YoungBirdClubPage = () => {
                   Young Bird Club Cambodia
                 </h2>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-5">
-                  The Young Bird Club is a community initiative by Pearaing Birding Trails that introduces children and young people to the birds, wetlands, and forests of Cambodia. Through guided walks, games, and simple conservation activities, members learn to observe, appreciate, and protect the wildlife around them.
+                  We started the Young Bird Club to take local children and teenagers out to see the birds, wetlands and forests near their homes. We go on walks, play games and do small conservation jobs together, and along the way they learn to watch, enjoy and look after the wildlife around them.
                 </p>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed mb-5">
-                  We believe that when a child spots their first kingfisher or hears a bulbul call, something changes. A young birder becomes a young conservationist  and Cambodia’s natural heritage gains a new guardian.
+                  We've seen it many times: a child spots their first kingfisher, and their face lights up. Kids who love birds grow up wanting to protect them.
                 </p>
                 <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-                  The club is open to school groups, families, and young nature enthusiasts of all backgrounds. No experience or equipment is needed  just curiosity and a love for the outdoors.
+                  Anyone can join – school groups, families, or any young person who likes being outdoors. You don't need to know anything about birds or bring any gear.
                 </p>
               </div>
 
@@ -76,7 +76,7 @@ const YoungBirdClubPage = () => {
                 Help us grow the next generation of bird guardians.
               </h2>
               <p className="max-w-2xl mx-auto text-base sm:text-lg text-primary-foreground/85 leading-relaxed mb-10">
-                Your donation funds binoculars, field guides, and free club outings for young people in local communities. Or volunteer your time to mentor, teach, and explore alongside our young birders.
+                Your donation buys binoculars and bird books and pays for free outings for local kids. Or come along and help out – we're always glad of an extra pair of hands.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Button asChild size="lg" variant="secondary" className="min-w-[200px]">

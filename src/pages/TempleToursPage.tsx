@@ -274,7 +274,7 @@ const TempleToursPage = () => {
       <FifteenDayGrandTourPopup isOpen={activePopup === "fifteenDay"} onClose={() => setActivePopup(null)} />
 
       <div className="pt-16">
-        <PageHero image={templeToursHero} title="Temple Tours" subtitle="Explore Cambodia's magnificent temples and cultural heritage sites" imageAlt="Angkor Wat at sunset" />
+        <PageHero image={templeToursHero} title="Temple Tours" subtitle="Old temples, quiet forests, and the stories behind them" imageAlt="Angkor Wat at sunset" />
 
         {/* Content Section */}
         <section className="py-16">
@@ -283,7 +283,7 @@ const TempleToursPage = () => {
               Welcome to Siem Reap!
             </p>
             <p className="text-muted-foreground text-center text-lg mt-6">
-              Siem Reap is widely known as the gateway to the majestic Angkor Wat, one of the most iconic and sought-after destinations not only in Cambodia but across Southeast Asia. Rich in history, culture, and local charm, Siem Reap offers an unforgettable experience for every traveler. Whether you're here to explore the ancient temples of Angkor or simply soak up the vibrant local atmosphere, Siem Reap has something truly special to offer.
+              Siem Reap is our home town, and the gateway to Angkor Wat. Most people come for the temples, but many end up loving the town too – the markets, the food and the friendly people. Whether you want to see the big temples or just take things slow, we'll help you make the most of your time here.
             </p>
           </div>
         </section>
@@ -373,7 +373,7 @@ const TempleToursPage = () => {
               Featured Temple Tours
             </h2>
             <p className="text-muted-foreground text-lg mb-4">
-              Explore our most requested journeys, from sunrise at Angkor Wat to the remote pyramid of Koh Ker and the clifftop sanctuary of Preah Vihear.
+              These are the trips people ask us for most, from sunrise at Angkor Wat to the jungle pyramid at Koh Ker and Preah Vihear high on its cliff.
             </p>
             <p className="text-muted-foreground text-base">
               Every tour includes an English-speaking guide, air-conditioned transport, and hotel pickup. Pricing varies by group size, route, and vehicle type.

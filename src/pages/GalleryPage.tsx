@@ -200,7 +200,7 @@ const GalleryPage = () => {
       <div className="min-h-screen bg-background">
       <Navigation />
       
-      <div className="pt-16"><PageHero image={galleryHero} title="Activity & Bird Gallery" subtitle="Discover the incredible diversity of Cambodia's birdlife through our photographs." imageAlt="Birds in Cambodia" /></div>
+      <div className="pt-16"><PageHero image={galleryHero} title="Activity & Bird Gallery" subtitle="Some of the birds we've seen and photographed on our trips." imageAlt="Birds in Cambodia" /></div>
 
       {/* Gallery Grid */}
       <section className="py-8 sm:py-12 lg:py-16 px-4">

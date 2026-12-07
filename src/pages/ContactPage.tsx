@@ -141,7 +141,7 @@ const ContactPage = () => {
       <Navigation />
       
       <main className="pt-16">
-        <PageHero image={contactHeroImage.url} title="Plan Your Perfect Birding Adventure" subtitle="Contact us to customize your birding experience or get answers to any questions about our tours." imageAlt="Cormorants" />
+        <PageHero image={contactHeroImage.url} title="Plan Your Perfect Birding Adventure" subtitle="Tell us what you'd like to see, or just ask us anything about our tours." imageAlt="Cormorants" />
 
         {/* Contact Information */}
         <section className="py-12 sm:py-16 px-4 md:px-6 lg:px-8">
@@ -173,8 +173,8 @@ const ContactPage = () => {
                     Book Your Tour
                   </CardTitle>
                   <p className="text-muted-foreground text-sm sm:text-base">
-                    Fill out the form below and our team bird guide will get back to you within 24 hours 
-                    with a customized itinerary and pricing.
+                    Fill in the form and one of our guides will reply within 24 hours 
+                    with a plan and a price for your trip.
                   </p>
                 </CardHeader>
                 <CardContent className="p-4 sm:p-6">

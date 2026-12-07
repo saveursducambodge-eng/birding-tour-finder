@@ -504,7 +504,7 @@ const ToursPage = () => {
               <span className="block text-5xl sm:text-6xl lg:text-7xl text-nature-gold">Tours</span>
             </h1>
             <p className="text-xl sm:text-2xl font-medium leading-snug">
-              Expertly guided trips to Cambodia's best bird sanctuaries and wild places
+              Day trips and longer tours to our favourite birding spots in Cambodia
             </p>
           </div>
         </div>
@@ -527,7 +527,7 @@ const ToursPage = () => {
             Cambodia Birding Adventures
           </h2>
           <p className="text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto">
-            Cambodia is home to over 600 bird species, including several globally threatened and endemic species. Our expertly guided local tours take you to the country's most important birding sites, from the vast wetlands of Tonle Sap to the Northern Plains of Cambodia. Join us to see rare and endangered species while supporting local conservation efforts.
+            Cambodia has more than 600 kinds of birds, and some of them live almost nowhere else. We'll take you to the best places to find them, from the big wetlands of Tonle Sap to the dry forests of the Northern Plains. You'll see some very rare birds, and your trip helps the people protecting them.
           </p>
         </div>
 
@@ -667,7 +667,7 @@ const ToursPage = () => {
                 View Itineraries
               </h3>
               <p className="text-nature-sage mb-4">
-                Browse suggested birding itineraries from 1 day up to 25 days across Cambodia.
+                Have a look at our trip ideas, from 1 day up to 25 days.
               </p>
               <span className="inline-flex items-center gap-2 text-nature-sage font-semibold group-hover:gap-3 transition-all">
                 View itineraries <ArrowRight className="w-4 h-4" />

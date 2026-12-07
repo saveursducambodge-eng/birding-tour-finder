@@ -53,7 +53,7 @@ const AboutPage = () => {
       <Navigation />
 
       <main className="pt-16 pb-32">
-        <PageHero image={guidesHero} title="Meet Our Guides" subtitle="Connecting you with the rhythms of Cambodia's wild places through the eyes of local experts." imageAlt="Pearaing birding guides" />
+        <PageHero image={guidesHero} title="Meet Our Guides" subtitle="We're Cambodians who love birds, and we'd like to show you the places we know." imageAlt="Pearaing birding guides" />
         <div className="px-6 lg:px-12 pt-20 lg:pt-32">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}

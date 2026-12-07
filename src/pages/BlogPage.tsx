@@ -29,7 +29,7 @@ const BlogPage = () => {
       <div className="min-h-screen bg-background">
         <Navigation />
         <main className="pt-16">
-          <PageHero image={blogHero} title="Birding and Temple Tour Stories" subtitle="Field notes, tour highlights, and expert guidance from our certified guides across Cambodia." imageAlt="Storks at Prek Toal" />
+          <PageHero image={blogHero} title="Birding and Temple Tour Stories" subtitle="Notes and stories from our guides after days out in the field." imageAlt="Storks at Prek Toal" />
           <section className="py-16 sm:py-20 px-4 md:px-6 lg:px-8">
             <div className="container mx-auto max-w-6xl">
               
