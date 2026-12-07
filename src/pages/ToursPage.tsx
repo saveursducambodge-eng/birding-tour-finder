@@ -444,6 +444,7 @@ const ToursPage = () => {
     heroPondHeronLiliesAsset.url,
     heroGlossyIbisesAsset.url,
   ];
+  const featuredPrekToal = tours.find((tour) => tour.id === 2);
   const toursSectionRef = useRef<HTMLElement>(null);
   const handleTourDetails = (tour: typeof tours[0]) => {
     setSelectedTour(tour);
@@ -529,6 +530,54 @@ const ToursPage = () => {
             Cambodia is home to over 600 bird species, including several globally threatened and endemic species. Our expertly guided local tours take you to the country's most important birding sites, from the vast wetlands of Tonle Sap to the Northern Plains of Cambodia. Join us to see rare and endangered species while supporting local conservation efforts.
           </p>
         </div>
+
+        {featuredPrekToal && (
+          <Card className="max-w-4xl mx-auto overflow-hidden border-sage-light hover:border-nature-sage transition-all duration-300 hover:shadow-xl">
+            <div className="grid md:grid-cols-2">
+              <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[300px] overflow-hidden">
+                <img
+                  src={featuredPrekToal.image}
+                  alt="Waterbird colony at Prek Toal on Tonle Sap Lake"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <span className="absolute top-3 left-3 z-20 bg-nature-gold text-nature-forest text-xs font-semibold tracking-wider px-3 py-1.5 rounded shadow-md pointer-events-none">
+                  FEATURED TOUR
+                </span>
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <h3 className="font-serif text-2xl text-nature-forest mb-2">
+                  Prek Toal Waterbird Sanctuary
+                </h3>
+                <p className="text-gray-600 mb-4">
+                  A boat trip to the great waterbird colony of Tonle Sap, with Greater
+                  Adjutant, Milky Stork and Spot-billed Pelican, plus a floating village visit.
+                </p>
+                <div className="space-y-3 mb-4">
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Clock className="w-4 h-4" />
+                    <span>{featuredPrekToal.duration}</span>
+                  </div>
+                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                    <Users className="w-4 h-4" />
+                    <span>{featuredPrekToal.groupSize}</span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div className="text-2xl font-bold text-nature-forest">
+                    {featuredPrekToal.price}
+                  </div>
+                  <Button
+                    onClick={() => handleTourDetails(featuredPrekToal)}
+                    className="bg-nature-forest hover:bg-nature-sage text-white border border-nature-forest hover:border-nature-sage shadow-md"
+                  >
+                    Know more
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Button>
+                </div>
+              </CardContent>
+            </div>
+          </Card>
+        )}
       </section>
 
       {/* Tours Grid */}
