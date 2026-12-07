@@ -82,12 +82,12 @@ const featuredTours = [
 ];
 
 const whyChoose = [
-  { icon: Bird, title: "Expert local bird guides", text: "Cambodian guides certified by the Ministry of Tourism, with deep knowledge of the country's bird species." },
-  { icon: CalendarCheck, title: "Over a decade of experience", text: "Our guides have led birding and temple tours across Cambodia for more than ten years." },
-  { icon: Users, title: "Private and tailor-made tours", text: "Every trip is planned around your dates, target birds and travel pace – no fixed departures." },
-  { icon: ShieldCheck, title: "Responsible birdwatching", text: "We follow ethical birding practices that put the welfare of birds and their habitats first." },
-  { icon: Leaf, title: "Conservation focused", text: "Every tour supports the protection of Cambodia's wetlands, grasslands and forests." },
-  { icon: Heart, title: "Supporting local communities", text: "We work with community-managed sites so tourism income reaches local families." },
+  { icon: Bird, title: "Expert local bird guides", text: "Our guides are Cambodian, licensed by the Ministry of Tourism, and know the birds by sight and by call." },
+  { icon: CalendarCheck, title: "Over a decade of experience", text: "We've been guiding birders and temple visitors around Cambodia for over ten years." },
+  { icon: Users, title: "Private and tailor-made tours", text: "No fixed departures. We plan each trip around your dates, the birds you want and how fast you like to travel." },
+  { icon: ShieldCheck, title: "Responsible birdwatching", text: "We keep our distance from nests, skip the playback when it's not fair to the bird, and leave places as we found them." },
+  { icon: Leaf, title: "Conservation focused", text: "Your tour helps pay for the protection of the wetlands, grasslands and forests we visit." },
+  { icon: Heart, title: "Supporting local communities", text: "We use community-run sites, local boatmen and village cooks, so the money stays with local families." },
 ];
 
 const destinations = [
@@ -214,10 +214,10 @@ const Homepage = () => {
           </div>
           <div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-primary leading-tight mb-6">
-              Pearaing runs birding and wildlife trips to the best conservation sites across Cambodia
+              We're a small team of Cambodian bird guides, and we'd love to show you our birds
             </h2>
             <p className="text-muted-foreground leading-loose mb-8">
-              From Pearaing and Prek Toal to the Bengal Florican grasslands and the remote Northern Plains, our certified local guides give visitors close access to Cambodia's rarest birds. Every tour supports local communities and the protection of wetland and forest habitats.
+              We grew up around these wetlands and forests. Whether it's an easy morning at Pearaing, a boat ride into Prek Toal, or a dawn search for Bengal Florican in the grasslands, we'll take you to the places we know best. Part of what you pay goes back to the villages and rangers who look after these birds.
             </p>
             <Link to="/about">
               <Button size="lg" className="rounded-full px-8 bg-nature-gold text-nature-forest hover:bg-nature-gold-light font-semibold">
@@ -234,7 +234,7 @@ const Homepage = () => {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 id="birding-tours-heading" className="font-serif text-3xl sm:text-4xl font-semibold text-primary mb-4">Birding Tours in Cambodia</h2>
             <p className="text-muted-foreground">
-              Explore Cambodia birdwatching tours with Pearaing Birding Trails, from Siem Reap birdwatching to the grasslands and waterbird sanctuaries of Tonle Sap.
+              Short trips from Siem Reap or full days out on the Tonle Sap – here are the tours our guests ask for most.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 auto-rows-fr">
@@ -275,7 +275,7 @@ const Homepage = () => {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-primary mb-4">Why Choose Pearaing?</h2>
             <p className="text-muted-foreground">
-              A local, conservation-minded team offering personal birding experiences across Cambodia.
+              We're local, we keep our groups small, and we care about the birds as much as you do.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -298,7 +298,7 @@ const Homepage = () => {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-primary mb-4">Birding Destinations</h2>
             <p className="text-muted-foreground">
-              From the wetlands of Tonle Sap to the forests of the Northern Plains and Eastern Highlands.
+              Lakeside wetlands, dry northern forests and the hills of the east – each place has its own birds.
             </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -322,7 +322,7 @@ const Homepage = () => {
         <div className="relative container mx-auto text-center text-primary-foreground max-w-3xl">
           <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-nature-gold mb-4">Supporting Bird Conservation</h2>
           <p className="mb-8 leading-relaxed">
-            Every tour contributes to protecting Cambodia's endangered birds and their habitats. We work alongside community-managed conservation sites so that your visit directly supports biodiversity protection, local livelihoods and responsible ecotourism.
+            Many of Cambodia's birds are in real trouble. When you visit a community-run site with us, your fees help pay rangers, protect nesting areas and give local families a good reason to keep the birds safe.
           </p>
           <Link to="/conservation">
             <Button size="lg" className="rounded-full px-8 bg-nature-gold text-nature-forest hover:bg-nature-gold-light font-semibold">
@@ -338,7 +338,7 @@ const Homepage = () => {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-primary mb-4">About Our Team</h2>
             <p className="text-muted-foreground">
-              Meet the local guides who will lead your Cambodian birding adventure.
+              These are the people you'll be out in the field with.
             </p>
           </div>
           <div className="grid sm:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -371,7 +371,7 @@ const Homepage = () => {
           <div>
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-nature-gold mb-4">Plan Your Birding Trip</h2>
             <p className="leading-relaxed mb-6">
-              Tell us your number of travellers, preferred travel dates, target bird species and preferred tour duration – our team bird guide will design a private trip around you.
+              Just tell us how many of you are coming, when, which birds you're hoping to see and how long you have. One of our guides will get back to you with a plan.
             </p>
             <ul className="space-y-2 text-sm">
               <li className="flex items-center gap-2"><MapPin className="w-4 h-4 text-nature-gold" /> Based in Siem Reap, guiding across Cambodia</li>
