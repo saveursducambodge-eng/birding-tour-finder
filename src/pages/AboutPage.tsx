@@ -64,7 +64,8 @@ const GuideCard = ({ guide }: { guide: Guide }) => (
         <DialogTrigger asChild>
           <Button type="button" variant="nature" className="mt-auto w-full">Read Biography</Button>
         </DialogTrigger>
-        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="w-screen max-w-none h-[100dvh] max-h-none rounded-none sm:rounded-none overflow-y-auto p-6 sm:p-12">
+          <div className="w-full max-w-3xl mx-auto space-y-4">
           <DialogHeader>
             <DialogTitle className="font-serif text-2xl text-primary">{guide.name}</DialogTitle>
             <DialogDescription>Birding Guide</DialogDescription>
@@ -73,6 +74,7 @@ const GuideCard = ({ guide }: { guide: Guide }) => (
             {guide.description.filter((paragraph) => paragraph.trim()).map((paragraph, i) => (
               <p key={i} className="whitespace-pre-line">{paragraph}</p>
             ))}
+          </div>
           </div>
         </DialogContent>
       </Dialog>
