@@ -15,3 +15,4 @@
 - [x] Update Google review introduction, compact card layout, and navigation arrows.
 - [x] Add a secure daily Google review refresh with a public cached snapshot and verified-data fallback.
 - [x] Verify carousel navigation, live snapshot loading, scheduled updates, responsive layouts, and unchanged booking/SEO; leave unpublished.
+- [x] Point "Read All Reviews" at the owner-supplied Google search link and verify the destination.

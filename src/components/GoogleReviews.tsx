@@ -186,6 +186,7 @@ const GoogleReviews = () => {
           reviewCount: data.review_count,
           verifiedAt: data.synced_at,
           reviewsUrl: data.reviews_url,
+          readAllReviewsUrl: googleBusiness.readAllReviewsUrl,
           writeReviewUrl: data.write_review_url,
         });
       }
@@ -309,7 +310,7 @@ const GoogleReviews = () => {
 
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Button asChild variant="nature" size="lg" className="rounded-md">
-            <a href={business.reviewsUrl} target="_blank" rel="noopener noreferrer">
+            <a href={googleBusiness.readAllReviewsUrl} target="_blank" rel="noopener noreferrer">
               Read All Reviews <ExternalLink aria-hidden="true" />
             </a>
           </Button>

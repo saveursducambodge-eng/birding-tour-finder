@@ -15,6 +15,9 @@ export const googleBusiness = {
   reviewCount: 63,
   verifiedAt: "2026-12-08",
   reviewsUrl: "https://maps.google.com/?cid=10094706313025176337",
+  // Exact Google search destination supplied by the owner on 8 December 2026 for the
+  // "Read All Reviews" button. Kept out of the synced snapshot so refreshes cannot move it.
+  readAllReviewsUrl: "https://www.google.com/search?sca_esv=6a5384053a87de77&rlz=1C1FKPE_enKH1138KH1140&sxsrf=AKL5yDgGF2HWinmqfXusXy05nodgFR2TTQ:1796728495886&q=Pearaing+Biodiversity+Conservation+Center&si=AE1YtOqiKPb2pdLXAi8quZ9vbH4aVq_aX8-3H9iFBLpRNK95c1SH4chtVk42njAt15PXMr2bylPiE26XdU6y0bCV9jP-fcLPJoSz-2Xw7DfVLnzunWWq1v3Acp_bXveFguTLTpBpW-VJ-TR9BYBldiBw1IA_BhIrABhpkMopeuVLMAYeQtUj7J4%3D&sa=X&sqi=2&ved=2ahUKEwi_1oSe18OYAxWhk1YBHX38L_sQmJ0LegQIMxAA&biw=1280&bih=585&dpr=1.5",
   writeReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJ903dgiofEDEREUPCW-iZF4w",
 };
 
