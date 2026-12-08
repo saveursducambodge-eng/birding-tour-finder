@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, Send, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import partnerLogo from "@/assets/partner-logo.jpg";
+import betreedLogo from "@/assets/betreed-adventures-logo.png.asset.json";
 import facebookLogo from "@/assets/social/facebook.png.asset.json";
 import youtubeLogo from "@/assets/social/youtube.webp.asset.json";
 import tripadvisorLogo from "@/assets/social/tripadvisor.png.asset.json";
@@ -65,8 +66,19 @@ const Footer = () => {
           <div className="space-y-3 sm:space-y-4">
             <h3 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 text-nature-sand">OUR PARTNER</h3>
             
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-nature-sky/50">
-              <img src={partnerLogo} alt="Partner Logo" className="w-full h-full object-cover" />
+            <div className="flex flex-wrap gap-4">
+              <div className="flex flex-col items-center text-center w-28">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden bg-white border-2 border-nature-sky/50">
+                  <img src={betreedLogo.url} alt="BeTreed Adventures logo" className="w-full h-full object-contain p-1" />
+                </div>
+                <p className="mt-2 text-xs text-white/90">BeTreed Adventures</p>
+              </div>
+              <div className="flex flex-col items-center text-center w-28">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-nature-sky/50">
+                  <img src={partnerLogo} alt="Pearaing Biodiversity Conservation Center logo" className="w-full h-full object-cover" />
+                </div>
+                <p className="mt-2 text-xs text-white/90">Pearaing Biodiversity Conservation Center</p>
+              </div>
             </div>
           </div>
 
