@@ -40,6 +40,8 @@ const partners = [
   { name: "Pearaing Biodiversity Conservation Center", logo: partnerLogo, fit: "object-cover" },
 ];
 
+const MAP_QUERY = encodeURIComponent("Pearaing Biodiversity Conservation Center, Siem Reap, Cambodia");
+
 const linkCls = "text-white/90 hover:text-white hover:underline underline-offset-4 transition-colors";
 const headCls = "font-serif text-lg sm:text-xl font-semibold text-white mb-4";
 
@@ -53,8 +55,8 @@ const FooterItem = ({ item }: { item: FooterLink }) =>
 const Footer = () => {
   return (
     <footer className="bg-nature-footer text-white mt-16">
-      <div className="container mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.5fr_1.1fr_1fr] gap-8">
+      <div className="container mx-auto max-w-[1440px] px-4 py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1fr_1.3fr_1.1fr_1fr_280px] gap-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
@@ -103,6 +105,26 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Map */}
+          <div>
+            <h3 className={headCls}>Find Us on Google Maps</h3>
+            <iframe
+              title="Pearaing Biodiversity Conservation Center on Google Maps"
+              src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="w-full max-w-[280px] h-[180px] rounded-[10px] border-0"
+            />
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-sm font-semibold text-nature-footer hover:bg-white/90 transition-colors"
+            >
+              <MapPin className="w-4 h-4" /> Get Directions
+            </a>
           </div>
         </div>
 
