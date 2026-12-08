@@ -50,6 +50,7 @@ export default {
         // Cambodia Birding Tours custom colors
         nature: {
           forest: "hsl(var(--forest-green))",
+          "footer": "hsl(var(--footer-green))",
           "forest-light": "hsl(var(--forest-green-light))",
           sage: "hsl(var(--nature-sage))",
           "sage-light": "hsl(var(--sage-light))",
