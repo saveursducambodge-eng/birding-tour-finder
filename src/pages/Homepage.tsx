@@ -5,6 +5,7 @@ import { ArrowRight, Clock, Heart, Bird, Users, Leaf, ShieldCheck, MapPin, Calen
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
+import GoogleReviews from "@/components/GoogleReviews";
 import LazyImage from "@/components/LazyImage";
 import { featuredTourDetails, tourEnquiryUrl } from "@/lib/featured-tour-details";
 
@@ -415,6 +416,7 @@ const Homepage = () => {
         </div>
       </section>
 
+      <GoogleReviews />
     </div></>;
 };
 export default Homepage;

@@ -8,3 +8,7 @@
 - [ ] Check desktop/mobile presentation and links; leave unpublished.
 - [x] Rewrite site text in a natural voice
 - [x] Add BeTreed Adventures partner logo to footer
+- [x] Verify the intended Google Business Profile before importing reviews.
+- [x] Add genuine Google rating and review cards above the homepage footer.
+- [x] Replace the footer map with the supplied Google Maps embed.
+- [x] Check review cards, links, responsive layout, and preview build; leave unpublished.

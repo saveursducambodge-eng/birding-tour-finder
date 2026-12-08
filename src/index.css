@@ -29,6 +29,13 @@ All colors MUST be HSL.
     /* Nature-inspired Cambodia Birding Tours palette */
     --background: 43 25% 97%;
     --foreground: 120 20% 15%;
+    --surface: 0 0% 100%;
+
+    /* Official Google brand colors for the Google review source logo */
+    --google-blue: 217 89% 52%;
+    --google-red: 4 80% 54%;
+    --google-yellow: 43 96% 49%;
+    --google-green: 135 53% 45%;
 
     --card: 43 25% 97%;
     --card-foreground: 120 20% 15%;

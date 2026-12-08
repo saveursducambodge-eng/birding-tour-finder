@@ -41,6 +41,7 @@ const partners = [
 ];
 
 const MAP_QUERY = encodeURIComponent("Pearaing Biodiversity Conservation Center, Siem Reap, Cambodia");
+const MAP_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3883.5936372688047!2d103.86814179999999!3d13.2507995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31101f2a82dd4df7%3A0x8c1799e85bc24311!2sPearaing%20Biodiversity%20Conservation%20Center!5e0!3m2!1sen!2skh!4v1796708335495!5m2!1sen!2skh";
 
 const linkCls = "text-white/90 hover:text-white hover:underline underline-offset-4 transition-colors";
 const headCls = "font-serif text-lg sm:text-xl font-semibold text-white mb-4";
@@ -112,7 +113,7 @@ const Footer = () => {
             <h3 className={headCls}>Find Us on Google Maps</h3>
             <iframe
               title="Pearaing Biodiversity Conservation Center on Google Maps"
-              src={`https://www.google.com/maps?q=${MAP_QUERY}&output=embed`}
+              src={MAP_EMBED_URL}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="w-full max-w-[280px] h-[180px] rounded-[10px] border-0"
