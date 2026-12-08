@@ -455,6 +455,11 @@ const ToursPage = () => {
     const timer = setInterval(() => setHeroSlide((s) => (s + 1) % heroImages.length), 6000);
     return () => clearInterval(timer);
   }, [heroImages.length]);
+  useEffect(() => {
+    if (window.location.hash !== "#birding-tours") return;
+    const timer = setTimeout(() => toursSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
+    return () => clearTimeout(timer);
+  }, []);
   const filteredTours = tours.filter((tour) => {
     const group = getDurationGroup(tour.duration);
     return group !== "information" && group === selectedDurationGroup;
@@ -583,7 +588,7 @@ const ToursPage = () => {
       </section>
 
       {/* Tours Grid */}
-      <section ref={toursSectionRef} className="py-6 sm:py-8 lg:py-10 px-4 max-w-6xl mx-auto">
+      <section id="birding-tours" ref={toursSectionRef} className="py-6 sm:py-8 lg:py-10 px-4 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {filteredTours.map((tour) => {
             const d = (tour.duration || "").toLowerCase();

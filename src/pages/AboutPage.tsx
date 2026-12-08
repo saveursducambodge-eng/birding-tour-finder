@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Helmet } from "react-helmet-async";
@@ -66,9 +67,6 @@ const GuideCard = ({ guide }: { guide: Guide }) => (
         </DialogTrigger>
         <DialogContent className="w-screen max-w-none h-[100dvh] max-h-none rounded-none sm:rounded-none overflow-y-auto p-6 sm:p-12">
           <div className="w-full max-w-3xl mx-auto space-y-4">
-          <div className="h-[28vh] min-h-[180px] max-h-[320px] overflow-hidden rounded-xl">
-            <img src={guide.image} alt={`${guide.name}, Birding Guide`} className="w-full h-full object-cover object-[center_30%]" />
-          </div>
           <DialogHeader>
             <DialogTitle className="font-serif text-2xl text-primary">{guide.name}</DialogTitle>
             <DialogDescription>Birding Guide</DialogDescription>
@@ -77,6 +75,14 @@ const GuideCard = ({ guide }: { guide: Guide }) => (
             {guide.description.filter((paragraph) => paragraph.trim()).map((paragraph, i) => (
               <p key={i} className="whitespace-pre-line">{paragraph}</p>
             ))}
+          </div>
+          <div className="pt-2">
+            <Link to="/tours#birding-tours" className="inline-flex">
+              <Button type="button" variant="nature">
+                View Birding Tours
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
           </div>
         </DialogContent>
