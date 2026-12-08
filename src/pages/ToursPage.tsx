@@ -411,29 +411,8 @@ export const tours = [{
     isInformational: true,
     thingsToBring: "This is an informational guide only"
   }];
-  const getDurationGroup = (duration: string) => {
-    const d = (duration || "").toLowerCase();
-    if (d.includes("information")) return "information";
-    if (d.includes("half")) return "half-day";
-    const dayMatch = d.match(/(\d+)\s*day/);
-    if (dayMatch) {
-      const n = parseInt(dayMatch[1], 10);
-      if (n === 1) return "1-day";
-      if (n === 2) return "2-days";
-      return "multi-day"; // Maps to "Custom Tours" label
-    }
-    if (d.includes("full")) return "1-day";
-    return "multi-day";
-  };
-  const durationGroupOptions = [
-    { value: "half-day", label: "Half Day" },
-    { value: "1-day", label: "1 Day" },
-    { value: "2-days", label: "2 Days" },
-    { value: "multi-day", label: "Custom Tours" }
-];
 
 const ToursPage = () => {
-  const [selectedDurationGroup, setSelectedDurationGroup] = useState<string>("half-day");
   const [selectedTour, setSelectedTour] = useState<typeof tours[0] | null>(null);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);
@@ -460,10 +439,7 @@ const ToursPage = () => {
     const timer = setTimeout(() => toursSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
     return () => clearTimeout(timer);
   }, []);
-  const filteredTours = tours.filter((tour) => {
-    const group = getDurationGroup(tour.duration);
-    return group !== "information" && group === selectedDurationGroup;
-  });
+  const filteredTours = tours.filter((tour) => !tour.isInformational);
   return <>
       <Helmet>
         <title>Cambodia Birding Tours from Siem Reap | Pearaing Birding Trails</title>
@@ -700,26 +676,6 @@ const ToursPage = () => {
           </Link>
         </div>
       </section>
-
-      {/* Floating duration filter */}
-      <div className="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-0.5 md:gap-1 p-1 md:p-1.5 lg:p-2 bg-nature-forest/95 backdrop-blur-xl border border-primary-foreground/10 rounded-full shadow-float animate-float-pill max-w-[calc(100%-2rem)] md:max-w-fit">
-        {durationGroupOptions.map((option) => (
-          <button
-            key={option.value}
-            onClick={() => {
-              setSelectedDurationGroup(option.value);
-              toursSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-            }}
-            className={`px-2 py-1.5 md:px-3 md:py-2 lg:px-4 lg:py-2.5 rounded-full text-[10px] md:text-xs lg:text-sm font-medium whitespace-nowrap transition-all duration-300 ${
-              selectedDurationGroup === option.value
-                ? "bg-primary-foreground text-nature-forest shadow-sm"
-                : "text-primary-foreground hover:bg-primary-foreground/10"
-            }`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
 
       {/* Tour Details Popup */}
       <TourDetailsPopup tour={selectedTour} isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
