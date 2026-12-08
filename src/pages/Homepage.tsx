@@ -74,7 +74,7 @@ const featuredTours = [
     ...tour,
     image: [bird1, bird3, bird2][index],
     imageAlt: ["Wetland birds at Pearaing Biodiversity Conservation Center near Siem Reap", "A falcon perched among leafy branches in Cambodia", "Storks at Prek Toal Waterbird Sanctuary in Cambodia"][index],
-    price: `$${tour.pricePerPerson} per person`,
+    price: `$${index === 0 ? 116 : tour.pricePerPerson} per person`,
   })),
   { title: "Kampong Phluk & Tonle Sap Wetlands", description: "Bird the flooded forest and lotus wetlands, then visit a traditional stilted village.", image: kampongPhlukAsset.url, duration: "Half day", price: "$165 per person" },
   { title: "Koh Ker and Beng Mealea Forest Birding", description: "Ancient temples and forest birding with White-rumped Falcon and 8 woodpecker species.", image: kohKerImage, duration: "Full day", price: "$245 per person" },
