@@ -67,6 +67,9 @@ const GuideCard = ({ guide }: { guide: Guide }) => (
         </DialogTrigger>
         <DialogContent className="w-screen max-w-none h-[100dvh] max-h-none rounded-none sm:rounded-none overflow-y-auto p-6 sm:p-12">
           <div className="w-full max-w-3xl mx-auto space-y-4">
+          <div className="relative aspect-[16/10] max-h-[320px] overflow-hidden rounded-xl border border-sage-light shadow-sm">
+            <img src={guide.image} alt={`${guide.name}, Birding Guide`} loading="lazy" decoding="async" className="w-full h-full object-cover object-[center_30%]" />
+          </div>
           <DialogHeader>
             <DialogTitle className="font-serif text-2xl text-primary">{guide.name}</DialogTitle>
             <DialogDescription>Birding Guide</DialogDescription>
