@@ -60,8 +60,8 @@ const GuideBio = ({ guide }: { guide: Guide }) => {
         {open ? "Hide bio" : "Read bio"}
       </Button>
       {open && (
-        <div id={bioId} className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/80">
-          {guide.description.map((paragraph, i) => (
+        <div id={bioId} className="mt-4 space-y-2 text-sm leading-relaxed text-foreground/80">
+          {guide.description.filter((paragraph) => paragraph.trim()).map((paragraph, i) => (
             <p key={i} className="whitespace-pre-line">{paragraph}</p>
           ))}
         </div>
