@@ -513,7 +513,7 @@ const ToursPage = () => {
               <span className="block text-5xl sm:text-6xl lg:text-7xl text-nature-gold">Tours</span>
             </h1>
             <p className="text-xl sm:text-2xl font-medium leading-snug">
-              Day trips and longer tours to our favourite birding spots in Cambodia
+              Join our local guides to explore some of Cambodia&rsquo;s best birdwatching spots. We offer half-day, full-day and multi-day tours through wetlands, forests and the Cambodian countryside.
             </p>
           </div>
         </div>
