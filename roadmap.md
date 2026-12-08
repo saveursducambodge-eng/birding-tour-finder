@@ -12,3 +12,6 @@
 - [x] Add genuine Google rating and review cards above the homepage footer.
 - [x] Replace the footer map with the supplied Google Maps embed.
 - [x] Check review cards, links, responsive layout, and preview build; leave unpublished.
+- [x] Update Google review introduction, compact card layout, and navigation arrows.
+- [x] Add a secure daily Google review refresh with a public cached snapshot and verified-data fallback.
+- [x] Verify carousel navigation, live snapshot loading, scheduled updates, responsive layouts, and unchanged booking/SEO; leave unpublished.

@@ -104,6 +104,40 @@ export type Database = {
         }
         Relationships: []
       }
+      google_business_review_snapshots: {
+        Row: {
+          business_name: string
+          place_id: string
+          rating: number
+          review_count: number
+          reviews: NonNullable<Json>
+          reviews_url: string
+          synced_at: string
+          write_review_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_name: string
+          place_id: string
+          rating: number
+          review_count: number
+          reviews?: NonNullable<Json>
+          reviews_url: string
+          synced_at?: string
+          write_review_url: string
+        }
+        Update: {
+          business_name?: string
+          place_id?: string
+          rating?: number
+          review_count?: number
+          reviews?: NonNullable<Json>
+          reviews_url?: string
+          synced_at?: string
+          write_review_url?: string
+        }
+        Relationships: []
+      }
       suppressed_emails: {
         Row: {
           created_at: string

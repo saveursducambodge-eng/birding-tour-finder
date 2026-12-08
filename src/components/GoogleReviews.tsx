@@ -1,8 +1,9 @@
-import { useState } from "react";
-import { ExternalLink, Star } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { googleBusiness, googleReviews, type GoogleReview } from "@/data/googleReviews";
+import { supabase } from "@/integrations/supabase/client";
 
 const GoogleLogo = ({ className = "h-7 w-7" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className} role="img" aria-label="Google">
@@ -31,6 +32,22 @@ const reviewDate = (publishTime: string) => new Intl.DateTimeFormat("en", {
   year: "numeric",
   timeZone: "UTC",
 }).format(new Date(publishTime));
+
+const isGoogleReview = (value: unknown): value is GoogleReview => {
+  if (!value || typeof value !== "object") return false;
+  const review = value as Record<string, unknown>;
+
+  return typeof review.id === "string"
+    && typeof review.authorName === "string"
+    && typeof review.text === "string"
+    && typeof review.publishTime === "string"
+    && Number.isFinite(Date.parse(review.publishTime))
+    && typeof review.rating === "number"
+    && review.rating >= 1
+    && review.rating <= 5
+    && (review.authorUrl === undefined || typeof review.authorUrl === "string")
+    && (review.profilePhotoUrl === undefined || typeof review.profilePhotoUrl === "string");
+};
 
 const ReviewerAvatar = ({ review }: { review: GoogleReview }) => {
   const [photoFailed, setPhotoFailed] = useState(false);
@@ -63,8 +80,8 @@ const ReviewCard = ({ review }: { review: GoogleReview }) => {
 
   return (
     <Card className="h-full rounded-xl border-border bg-surface shadow-card transition-shadow duration-300 hover:shadow-float">
-      <CardContent className="flex h-full flex-col p-6">
-        <div className="mb-5 flex items-center gap-3">
+      <CardContent className="flex h-full flex-col p-5">
+        <div className="mb-4 flex items-center gap-3">
           <ReviewerAvatar review={review} />
           <div className="min-w-0">
             {review.authorUrl ? (
@@ -109,7 +126,7 @@ const ReviewCard = ({ review }: { review: GoogleReview }) => {
           href={googleBusiness.reviewsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 self-start text-sm font-medium text-primary hover:underline"
+          className="mt-4 inline-flex items-center gap-2 self-start text-sm font-medium text-primary hover:underline"
           aria-label={`Read ${review.authorName}'s review on Google`}
         >
           <GoogleLogo className="h-4 w-4" />
@@ -122,52 +139,182 @@ const ReviewCard = ({ review }: { review: GoogleReview }) => {
 };
 
 const GoogleReviews = () => {
-  if (googleReviews.length === 0) return null;
+  const [business, setBusiness] = useState(googleBusiness);
+  const [reviews, setReviews] = useState<GoogleReview[]>(googleReviews);
+  const [canGoBack, setCanGoBack] = useState(false);
+  const [canGoForward, setCanGoForward] = useState(googleReviews.length > 1);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const sortedReviews = useMemo(
+    () => [...reviews].sort((a, b) => Date.parse(b.publishTime) - Date.parse(a.publishTime)),
+    [reviews],
+  );
+
+  useEffect(() => {
+    let active = true;
+
+    const loadLatestSnapshot = async () => {
+      const { data, error } = await supabase
+        .from("google_business_review_snapshots")
+        .select("place_id, business_name, rating, review_count, reviews, reviews_url, write_review_url, synced_at")
+        .eq("place_id", googleBusiness.placeId)
+        .maybeSingle();
+
+      if (!active) return;
+      if (error) {
+        console.warn("Using the last verified Google review snapshot", error.message);
+        return;
+      }
+      if (!data) return;
+
+      const rawReviews: unknown[] = Array.isArray(data.reviews) ? data.reviews : [];
+      const snapshotReviews = rawReviews.filter(isGoogleReview);
+      if (snapshotReviews.length > 0) setReviews(snapshotReviews);
+
+      const rating = Number(data.rating);
+      if (
+        Number.isFinite(rating)
+        && rating >= 0
+        && rating <= 5
+        && Number.isInteger(data.review_count)
+        && data.review_count >= 0
+      ) {
+        setBusiness({
+          name: data.business_name,
+          placeId: data.place_id,
+          rating,
+          reviewCount: data.review_count,
+          verifiedAt: data.synced_at,
+          reviewsUrl: data.reviews_url,
+          writeReviewUrl: data.write_review_url,
+        });
+      }
+    };
+
+    void loadLatestSnapshot();
+    return () => { active = false; };
+  }, []);
+
+  const updateNavigation = useCallback(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+    setCanGoBack(carousel.scrollLeft > 4);
+    setCanGoForward(carousel.scrollLeft < maxScroll - 4);
+  }, []);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    carousel.scrollTo({ left: 0 });
+    const frame = window.requestAnimationFrame(updateNavigation);
+    window.addEventListener("resize", updateNavigation);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", updateNavigation);
+    };
+  }, [sortedReviews, updateNavigation]);
+
+  const browseReviews = (direction: -1 | 1) => {
+    const carousel = carouselRef.current;
+    const firstCard = carousel?.querySelector<HTMLElement>("[data-review-card]");
+    if (!carousel || !firstCard) return;
+    const gap = Number.parseFloat(window.getComputedStyle(carousel).columnGap) || 0;
+    carousel.scrollBy({
+      left: direction * (firstCard.getBoundingClientRect().width + gap),
+      behavior: "smooth",
+    });
+  };
+
+  if (sortedReviews.length === 0) return null;
 
   return (
-    <section aria-labelledby="google-reviews-heading" className="bg-surface px-4 py-16 lg:py-20">
+    <section aria-labelledby="google-reviews-heading" className="bg-surface px-4 py-12 lg:py-16">
       <div className="container mx-auto">
-        <div className="mx-auto mb-10 max-w-3xl text-center">
-          <div className="mb-4 flex items-center justify-center gap-2 text-primary">
+        <div className="mx-auto mb-6 max-w-3xl text-center">
+          <div className="mb-3 flex items-center justify-center gap-2 text-primary">
             <GoogleLogo />
             <span className="font-medium">Google Reviews</span>
           </div>
           <h2 id="google-reviews-heading" className="mb-3 font-serif font-semibold text-primary">
             What Our Guests Say
           </h2>
-          <p className="text-muted-foreground">Real experiences from visitors to Pearaing.</p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <span className="text-xl font-semibold text-primary">{googleBusiness.rating.toFixed(1)}</span>
-            <StarRating rating={googleBusiness.rating} label={`Google rating: ${googleBusiness.rating} out of 5`} />
+          <p className="text-muted-foreground">Read what our guests have to say about their birding experiences with us.</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <span className="text-xl font-semibold text-primary">{business.rating.toFixed(1)}</span>
+            <StarRating rating={business.rating} label={`Google rating: ${business.rating} out of 5`} />
             <a
-              href={googleBusiness.reviewsUrl}
+              href={business.reviewsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-primary hover:underline"
             >
-              {googleBusiness.reviewCount} Google reviews
+              {business.reviewCount} Google reviews
             </a>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">
-            Google rating checked {reviewDate(googleBusiness.verifiedAt)}
+            Google rating checked {reviewDate(business.verifiedAt)}
           </p>
         </div>
 
-        <div className="grid auto-rows-fr grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {[...googleReviews]
-            .sort((a, b) => Date.parse(b.publishTime) - Date.parse(a.publishTime))
-            .slice(0, 3)
-            .map((review) => <ReviewCard key={review.id} review={review} />)}
+        <div className="mb-4 flex justify-end gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Previous reviews"
+            aria-controls="google-reviews-carousel"
+            disabled={!canGoBack}
+            onClick={() => browseReviews(-1)}
+            className="h-10 w-10 rounded-full border-primary text-primary hover:bg-nature-sage-pale hover:text-primary disabled:opacity-40"
+          >
+            <ChevronLeft aria-hidden="true" />
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Next reviews"
+            aria-controls="google-reviews-carousel"
+            disabled={!canGoForward}
+            onClick={() => browseReviews(1)}
+            className="h-10 w-10 rounded-full border-primary text-primary hover:bg-nature-sage-pale hover:text-primary disabled:opacity-40"
+          >
+            <ChevronRight aria-hidden="true" />
+          </Button>
         </div>
 
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+        <div
+          id="google-reviews-carousel"
+          ref={carouselRef}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Google guest reviews"
+          onScroll={updateNavigation}
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {sortedReviews.map((review, index) => (
+            <div
+              key={review.id}
+              data-review-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${sortedReviews.length}`}
+              className="min-w-0 flex-[0_0_100%] snap-start md:flex-[0_0_calc(50%_-_0.625rem)] lg:flex-[0_0_calc(33.333333%_-_0.833333rem)]"
+            >
+              <ReviewCard review={review} />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Button asChild variant="nature" size="lg" className="rounded-md">
-            <a href={googleBusiness.reviewsUrl} target="_blank" rel="noopener noreferrer">
+            <a href={business.reviewsUrl} target="_blank" rel="noopener noreferrer">
               Read All Reviews <ExternalLink aria-hidden="true" />
             </a>
           </Button>
           <Button asChild variant="outline" size="lg" className="rounded-md border-primary text-primary hover:bg-nature-sage-pale hover:text-primary">
-            <a href={googleBusiness.writeReviewUrl} target="_blank" rel="noopener noreferrer">
+            <a href={business.writeReviewUrl} target="_blank" rel="noopener noreferrer">
               Write a Review <ExternalLink aria-hidden="true" />
             </a>
           </Button>
