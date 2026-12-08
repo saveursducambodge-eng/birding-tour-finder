@@ -75,6 +75,7 @@ import bird7 from "@/assets/bird-7.jpg";
 import bird8 from "@/assets/bird-8.jpg";
 import bird9 from "@/assets/bird-9.jpg";
 import bird10 from "@/assets/bird-10.jpg";
+import beTreedAdventure from "@/assets/be-treed-adventure.jpg";
 const TourImageSlider = ({ images, alt }: { images: string[]; alt: string }) => {
   const [current, setCurrent] = useState(0);
 
@@ -395,6 +396,33 @@ export const tours = [{
     physicalEffort: "This trip does not require any great physical effort in terms of long uphill hikes, but does require that participants are fit enough to walk, sometimes for 1.3 kilometres in hot conditions. The walking is mostly on a flat landscape, but some walking on even ground is needed to search for some key species. The physical effort required is well within the capabilities of most healthy people with the ability to deal with tropical climates.",
     weather: "Hot and dry weather is expected throughout this tour. There is always the possibility of a shower or two, given the world's changing climate, but it is likely to be dry most, if not all, of the time. Midday temperatures are likely to be very hot, but most of the woodland sites we visit have low humidity. Wetland sites, however, can be fairly humid by their very nature. The tour has been paced so that we have plenty of time and are not forced to be birding throughout the heat of the day to see most of the birds.",
     food: "Khmer cuisine is similar to most Southeast Asian cooking, but rather less spicy. The traditional cuisine of the country is recovering after much of the knowledge being lost through the years of war here, but staff at the lodges we visit cook a wide variety of good local food. The former French influence manifests itself in the fact that good bread is available in many areas, and for those who like beer, there is a surprisingly wide range of local brews to try.",
+    thingsToBring: "Hat, sunglasses, sunscreen, insect repellent, and binoculars"
+  }, {
+    id: 7,
+    title: "Three-Day Tour to Birding at Be Treed Adventure",
+    description: "Welcome to BeTreed Adventures, a peaceful eco-lodge in Preah Vihear Province, Cambodia. Just three hours from Siem Reap, between the ancient temples of Koh Ker and Preah Khan of Kampong Svay, BeTreed is the perfect place to enjoy nature, explore the forest, and experience a quieter side of Cambodia away from the crowds..\n\nWorking closely with local communities, BeTreed supports conservation of the 42,000-hectare Phnom Tnout–Phnom Pok Wildlife Sanctuary, a unique dry dipterocarp forest landscape. Your visit directly contributes to protecting wildlife and forests while supporting local livelihoods.\n\nActivities are tailored to your interests and may include birdwatching, wildlife tracking, jungle hiking, night walks, and visits to Angkorian temple ruins. Guests may encounter birds, deer, macaques, langurs, gibbons, squirrels, and even banteng.\n\n\u00a0Common target species include Lineated Barbet, Coppersmith Barbet, Greater Racket-tailed Drongo, Black-naped Oriole, Scarlet Minivet, Common Flameback, White-throated Kingfisher, Asian Green Bee-eater, Oriental Pied Hornbill, Alexandrine Parakeet, Blossom-headed Parakeet, Red-breasted Parakeet, White-throated Rock Thrush, Forest Wagtail, Asian Brown Flycatcher, and Brown-backed Needletail during migration. Lucky visitors may also spot Black Baza, Shikra, or other forest raptors soaring above the trees.\u00a0",
+    duration: "3 Days / 2 Nights",
+    difficulty: "Moderate",
+    groupSize: "2-8 people",
+    price: "$ Per Person",
+    image: beTreedAdventure,
+    images: [beTreedAdventure],
+    category: "multi-day",
+    highlights: ["Bengal Florican", "White-rumped Pygmy-Falcon", "Tree House accommodation", "Conservation tourism", "Angkorian cave temples", "Forest zipline", "Community-based ecotourism"],
+    rating: 4.9,
+    schedule: {
+      "Day 1": "Bengal Florican Grasslands & BeTreed Adventure:\nThe grasslands also support many other rare species, including, Bangle Florican, Painted Stork, Singing Bushlark, Oriental Skylark, Oriental Pratincole, Pied/Eastern Marsh Harrier and +50 Species. \n\nOvernight at BeTreed Adventure.",
+      "Day 2": "Wildlife & Forest Exploration at BeTreed - Full day dedicated to exploring BeTreed's diverse habitats from dry deciduous to evergreen forest.\n\n Overnight again at BeTreed Adventure",
+      "Day 3": "Birding Trails & Siem Reap + Koh Ker Temple - Morning bird and wildlife walk around BeTreed. Afternoon continue to Koh Ker Complex for bird watching learn about temple history. Return to Siem Reap"
+    },
+    birdSpecies: ["Painted Stork", "Egrets", "Blue-breasted Quail", "Small Buttonquail", "Bengal Florican", "Pied Harrier", "Red Avadavat", "Singing Bushlark", "Black-browed Reed-warbler", "Manchurian Reed-warbler", "Lanceolated Warbler", "Striated Grassbird", "Scarlet Minivet", "Small Minivet", "Indochinese Roller", "Indochinese Bushlark", "White-rumped Pygmy-Falcon", "Rufous-winged Buzzard", "Pale-capped Pigeon", "Collared Scops Owl", "Savanna Nightjar", "Rufous-bellied Woodpecker", "Black-headed Woodpecker", "Great Slaty Woodpecker", "Sarus Crane", "Oriental Skylark", "Common Buttonquail", "Asian Pied Starling", "Spotted Redshank", "Little Ringed Plover", "Streaked Weaver", "Oriental Pratincole", "Eastern Marsh Harrier", "Bluethroat"],
+    included: ["All transport", "National park and all reserve entry fees", "All accommodation in Cambodia", "All meals - breakfast, lunch and dinner, and breakfast on departure day", "Bottled drinking water throughout the tour", "Services of English-speaking birding guide and local guides"],
+    notIncluded: ["International flights", "Travel insurance", "Entry visa", "Alcoholic and soft drinks", "Tips and gratuities", "Laundry services", "Hotel mini bar and phone calls", "Any other items of a personal nature"],
+    accommodation: "Tree House at BeTreed with comfortable room, private bathroom/shower, simple private shower/toilet facilities with fans (no air-conditioning). Note: Food at BeTreed is only Vegetarian.",
+    bestSeason: "November to April when dry season provides best birding conditions and access to forest trails",
+    physicalEffort: "This trip does not require any great physical effort in terms of long uphill hikes, but does require that participants are fit enough to walk, sometimes for 3-4 kilometres in hot conditions. The walking is mostly on a flat landscape, but some walking on even ground is needed to search for some key species. The physical effort required is well within the capabilities of most healthy people with the ability to deal with tropical climates.",
+    weather: "Hot and dry weather is expected throughout this tour. There is always the possibility of a shower or two, given the world's changing climate, but it is likely to be dry most, if not all, of the time. Midday temperatures are likely to be very hot, but most of the woodland sites we visit have low humidity. Wetland sites, however, can be fairly humid by their very nature. The tour has been paced so that we have plenty of time and are not forced to be birding throughout the heat of the day to see most of the birds.",
+    food: "Vegetarian meals only at BeTreed. Khmer cuisine is similar to most Southeast Asian cooking, but rather less spicy. The traditional cuisine of the country is recovering after much of the knowledge being lost through the years of war here, but staff at the lodges we visit cook a wide variety of good local food. The French influence manifests itself in the fact that good bread is available in many areas, and for those who like beer, there is a surprisingly wide range of local brews to try.",
     thingsToBring: "Hat, sunglasses, sunscreen, insect repellent, and binoculars"
   }, {
     id: 14,
