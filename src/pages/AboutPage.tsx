@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import guidesHero from "@/assets/hero-slide-guides.jpg";
@@ -51,24 +52,33 @@ const gallery: { src: string; alt: string; caption?: string }[] = [
   { src: sarusCranes, alt: "Sarus Cranes in open grassland", caption: "Sarus Cranes" },
 ];
 
-const GuideBio = ({ guide }: { guide: Guide }) => {
-  const [open, setOpen] = useState(false);
-  const bioId = `bio-${guide.surname.toLowerCase()}`;
-  return (
-    <div>
-      <Button type="button" variant="outline" size="sm" aria-expanded={open} aria-controls={bioId} onClick={() => setOpen((o) => !o)}>
-        {open ? "Hide bio" : "Read bio"}
-      </Button>
-      {open && (
-        <div id={bioId} className="mt-4 space-y-2 text-sm leading-relaxed text-foreground/80">
-          {guide.description.filter((paragraph) => paragraph.trim()).map((paragraph, i) => (
-            <p key={i} className="whitespace-pre-line">{paragraph}</p>
-          ))}
-        </div>
-      )}
+const GuideCard = ({ guide }: { guide: Guide }) => (
+  <Card className="group h-full flex flex-col overflow-hidden rounded-xl bg-card shadow-sm hover:shadow-xl transition-all duration-300 border-sage-light hover:border-nature-sage">
+    <div className="aspect-[4/3] max-h-[280px] overflow-hidden">
+      <img src={guide.image} alt={`${guide.name}, Birding Guide at Pearaing Birding Trails`} loading="lazy" decoding="async" className="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition-transform duration-500" />
     </div>
-  );
-};
+    <CardContent className="p-6 flex flex-col flex-1">
+      <h3 className="font-serif text-2xl text-primary font-semibold">{guide.name}</h3>
+      <span className="text-xs uppercase tracking-[0.25em] text-nature-forest font-bold mt-1 mb-5">Birding Guide</span>
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button type="button" variant="nature" className="mt-auto w-full">Read Biography</Button>
+        </DialogTrigger>
+        <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-serif text-2xl text-primary">{guide.name}</DialogTitle>
+            <DialogDescription>Birding Guide</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2 text-sm leading-relaxed text-foreground/80">
+            {guide.description.filter((paragraph) => paragraph.trim()).map((paragraph, i) => (
+              <p key={i} className="whitespace-pre-line">{paragraph}</p>
+            ))}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </CardContent>
+  </Card>
+);
 
 const AboutPage = () => {
   return <>
@@ -100,18 +110,9 @@ const AboutPage = () => {
 
             {/* Guides */}
             <section>
-              <h2 className="font-serif text-3xl sm:text-4xl text-primary font-semibold mb-8">Meet the guides</h2>
-              <div className="space-y-8">
-                {guides.map((guide) => (
-                  <article key={guide.name} className="grid sm:grid-cols-[208px_1fr] gap-6 items-start border-b border-nature-forest/15 pb-8">
-                    <img src={guide.image} alt={`${guide.name}, ${guide.role} at Pearaing Birding Trails`} loading="lazy" className="w-52 h-64 object-cover rounded-lg" />
-                    <div>
-                      <span className="block text-xs uppercase tracking-[0.3em] text-nature-forest font-bold mb-1">{guide.role}</span>
-                      <h3 className="font-serif text-2xl text-primary font-semibold mb-3">{guide.name}</h3>
-                      <GuideBio guide={guide} />
-                    </div>
-                  </article>
-                ))}
+              <h2 className="font-serif text-3xl sm:text-4xl text-primary font-semibold mb-6">Meet the guides</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {guides.map((guide) => <GuideCard key={guide.name} guide={guide} />)}
               </div>
             </section>
 
