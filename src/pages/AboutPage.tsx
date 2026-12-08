@@ -103,8 +103,8 @@ const AboutPage = () => {
               <h2 className="font-serif text-3xl sm:text-4xl text-primary font-semibold mb-8">Meet the guides</h2>
               <div className="space-y-8">
                 {guides.map((guide) => (
-                  <article key={guide.name} className="grid sm:grid-cols-[160px_1fr] gap-6 items-start border-b border-nature-forest/15 pb-8">
-                    <img src={guide.image} alt={`${guide.name}, ${guide.role} at Pearaing Birding Trails`} loading="lazy" className="w-40 h-48 object-cover rounded-lg" />
+                  <article key={guide.name} className="grid sm:grid-cols-[208px_1fr] gap-6 items-start border-b border-nature-forest/15 pb-8">
+                    <img src={guide.image} alt={`${guide.name}, ${guide.role} at Pearaing Birding Trails`} loading="lazy" className="w-52 h-64 object-cover rounded-lg" />
                     <div>
                       <span className="block text-xs uppercase tracking-[0.3em] text-nature-forest font-bold mb-1">{guide.role}</span>
                       <h3 className="font-serif text-2xl text-primary font-semibold mb-3">{guide.name}</h3>
