@@ -444,7 +444,7 @@ const ToursPage = () => {
     heroPondHeronLiliesAsset.url,
     heroGlossyIbisesAsset.url,
   ];
-  const featuredPrekToal = tours.find((tour) => tour.id === 2);
+  const featuredPearaing = tours.find((tour) => tour.id === 1);
   const toursSectionRef = useRef<HTMLElement>(null);
   const handleTourDetails = (tour: typeof tours[0]) => {
     setSelectedTour(tour);
@@ -531,13 +531,13 @@ const ToursPage = () => {
           </p>
         </div>
 
-        {featuredPrekToal && (
+        {featuredPearaing && (
           <Card className="max-w-4xl mx-auto overflow-hidden border-sage-light hover:border-nature-sage transition-all duration-300 hover:shadow-xl">
             <div className="grid md:grid-cols-2">
               <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[300px] overflow-hidden">
                 <img
-                  src={featuredPrekToal.image}
-                  alt="Waterbird colony at Prek Toal on Tonle Sap Lake"
+                  src={featuredPearaing.image}
+                  alt="Painted storks and other waterbirds at the Pearaing Biodiversity Conservation Center"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
                 <span className="absolute top-3 left-3 z-20 bg-nature-gold text-nature-forest text-xs font-semibold tracking-wider px-3 py-1.5 rounded shadow-md pointer-events-none">
@@ -546,28 +546,30 @@ const ToursPage = () => {
               </div>
               <CardContent className="p-6 flex flex-col justify-center">
                 <h3 className="font-serif text-2xl text-nature-forest mb-2">
-                  Prek Toal Waterbird Sanctuary
+                  Half Day Birding at Pearaing Biodiversity Conservation Center
                 </h3>
                 <p className="text-gray-600 mb-4">
-                  A boat trip to the great waterbird colony of Tonle Sap, with Greater
-                  Adjutant, Milky Stork and Spot-billed Pelican, plus a floating village visit.
+                  Our home site, about 20 minutes from Siem Reap at the edge of Tonle Sap.
+                  In a few easy hours you can find Painted Stork, Milky Stork, Lesser
+                  Adjutant, Spot-billed Pelican and 70+ other wetland birds, with morning
+                  or afternoon departures.
                 </p>
                 <div className="space-y-3 mb-4">
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <Clock className="w-4 h-4" />
-                    <span>{featuredPrekToal.duration}</span>
+                    <span>{featuredPearaing.duration}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-gray-600">
                     <Users className="w-4 h-4" />
-                    <span>{featuredPrekToal.groupSize}</span>
+                    <span>{featuredPearaing.groupSize}</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="text-2xl font-bold text-nature-forest">
-                    {featuredPrekToal.price}
+                    {featuredPearaing.price}
                   </div>
                   <Button
-                    onClick={() => handleTourDetails(featuredPrekToal)}
+                    onClick={() => handleTourDetails(featuredPearaing)}
                     className="bg-nature-forest hover:bg-nature-sage text-white border border-nature-forest hover:border-nature-sage shadow-md"
                   >
                     Know more
