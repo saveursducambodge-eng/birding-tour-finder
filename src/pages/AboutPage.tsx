@@ -2,11 +2,15 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import guidesHero from "@/assets/hero-slide-guides.jpg";
-import PageHero from "@/components/PageHero";
 import Navigation from "@/components/Navigation";
 import samnangGuidePortrait from "@/assets/samnang-guide-portrait.jpg";
 import sekiGuidePortrait from "@/assets/seki-guide-portrait.jpg";
 import ladongGuidePortrait from "@/assets/ladong-guide-portrait.jpg";
+import guideAtScope from "@/assets/contact-birding-guide.jpg";
+import storksFlock from "@/assets/pearaing-painted-storks-flock.jpg.asset.json";
+import heronLilies from "@/assets/kampong-phluk-heron-lilies.jpg.asset.json";
+import prekToalPhoto from "@/assets/prek-toal-painted-storks.jpg";
+import sarusCranes from "@/assets/att-day1-sarus-cranes.jpg";
 interface Guide {
   name: string;
   surname: string;
@@ -38,6 +42,14 @@ TToday, I work as a freelance guide in Cambodia, offering visitors the opportuni
   description: ["Hello, my name is Phanith Phut. I am an English-speaking bird guide with over 8 years of experience. I spent four years working as a bird guide with tour companies and research groups, and I currently work as a freelance guide in Cambodia.", "I have extensive experience organizing tours across Cambodia, including bird-watching tours that highlight the country's rich wildlife, support conservation efforts, and promote our cultural heritage. Cambodia is home to some of the world's rarest and most endangered birds, including the Giant Ibis, White-shouldered Ibis, Bengal Florican, and Greater Adjutant. These magnificent species face increasing threats from habitat loss and climate change.", "By joining a bird-watching tour, you not only experience the excitement of discovering these incredible birds, but you also contribute to their protection and support the conservation of Cambodia's unique natural heritage.", "At Pearaing Birding Trails, every bird-watching journey supports both people and wildlife. Join us and help ensure that these rare species and their habitats continue to thrive for years to come."]
 
 }];
+const gallery: { src: string; alt: string; caption?: string }[] = [
+  { src: guidesHero, alt: "Our three guides looking up through binoculars", caption: "Our guides out birding" },
+  { src: storksFlock.url, alt: "Painted Storks in flight over a wetland", caption: "Painted Storks, Pearaing Biodiversity Conservation Center" },
+  { src: heronLilies.url, alt: "Pond heron among pink water lilies", caption: "Pond heron, Kampong Phluk" },
+  { src: prekToalPhoto, alt: "A colony of Painted Storks", caption: "Painted Storks" },
+  { src: sarusCranes, alt: "Sarus Cranes in open grassland", caption: "Sarus Cranes" },
+];
+
 const AboutPage = () => {
   return <>
       <Helmet>
@@ -50,106 +62,80 @@ const AboutPage = () => {
         <meta property="og:type" content="profile" />
       </Helmet>
       <div className="min-h-screen bg-background">
-      <Navigation />
+        <Navigation />
+        <main className="pt-24 pb-24 px-6 lg:px-12">
+          <div className="max-w-5xl mx-auto space-y-20">
+            {/* Introduction */}
+            <section className="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <span className="block text-xs uppercase tracking-[0.3em] text-nature-forest font-bold mb-3">About Us</span>
+                <h1 className="font-serif text-4xl sm:text-5xl text-primary font-semibold mb-5">Hello, we're your local bird guides</h1>
+                <div className="space-y-4 text-foreground/80 leading-relaxed">
+                  <p>We're Cambodians who grew up around these wetlands, forests and temples, and we love sharing them. Pearaing Birding Trails is a small, local team, and every trip is led by one of the guides below.</p>
+                  <p>Whether you've never held binoculars or you're chasing your next lifer, we'll help you find the birds and enjoy the morning.</p>
+                </div>
+              </div>
+              <img src={guideAtScope} alt="One of our guides watching birds through a spotting scope by a wetland" className="w-full h-64 md:h-80 object-cover rounded-lg shadow-nature" />
+            </section>
 
-      <main className="pt-16 pb-32">
-        <PageHero image={guidesHero} title="Meet Our Guides" subtitle="We're Cambodians who love birds, and we'd like to show you the places we know." imageAlt="Pearaing birding guides" />
-        <div className="px-6 lg:px-12 pt-20 lg:pt-32">
-        <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          
-
-          {/* Guide Profiles — Framed overlap */}
-          <div className="space-y-32 lg:space-y-48">
-            {guides.map((guide, index) => {
-              const portraitLeft = index % 2 === 0;
-              const accentBorder = ["border-primary", "border-nature-forest-light", "border-nature-forest"][index] ?? "border-primary";
-              const cornerFrameColor = ["border-nature-forest-light/40", "border-nature-forest/40", "border-primary/40"][index] ?? "border-primary/30";
-              const portraitTint = ["bg-nature-forest-light/15", "bg-nature-forest/10", "bg-primary/10"][index] ?? "bg-primary/10";
-
-              return (
-                <section
-                  key={guide.name}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-center"
-                >
-                  {/* Portrait column */}
-                  <div
-                    className={`lg:col-span-7 relative group ${
-                      portraitLeft ? "lg:order-1" : "lg:order-2 flex lg:justify-end"
-                    }`}
-                  >
-                    <div className={`aspect-[4/5] w-full overflow-hidden relative z-10 ${portraitTint}`}>
-                      <img
-                        src={guide.image}
-                        alt={`${guide.name} — ${guide.role}, Pearaing Birding Trails`}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
-                      />
-                    </div>
-
-                    {/* Decorative corner frame */}
-                    <div
-                      className={`hidden lg:block absolute w-48 h-48 border ${cornerFrameColor} z-0 ${
-                        portraitLeft ? "-bottom-8 -left-8" : "-top-8 -right-8"
-                      }`}
-                    />
-
-                    {/* Large faded surname watermark */}
-                    <h2
-                      aria-hidden="true"
-                      className={`hidden lg:block absolute top-1/2 -translate-y-1/2 font-serif font-bold text-7xl xl:text-9xl text-primary/10 select-none z-0 whitespace-nowrap uppercase tracking-tight ${
-                        portraitLeft ? "-right-12" : "-left-12"
-                      }`}
-                    >
-                      {guide.surname}
-                    </h2>
-                  </div>
-
-                  {/* Content card — overlaps portrait */}
-                  <div
-                    className={`lg:col-span-5 relative z-20 ${
-                      portraitLeft ? "lg:order-2 lg:-ml-12" : "lg:order-1 lg:-mr-12"
-                    }`}
-                  >
-                    <div
-                      className={`bg-background p-8 lg:p-12 shadow-nature border-l-4 ${accentBorder} ${
-                        portraitLeft ? "" : "lg:border-l-0 lg:border-r-4 lg:text-right"
-                      }`}
-                    >
-                      <span className="block text-xs uppercase tracking-[0.4em] text-nature-forest font-bold mb-4">
-                        {guide.role}
-                      </span>
-                      <h3 className="font-serif text-3xl sm:text-4xl text-primary font-semibold mb-6">
-                        {guide.name}
-                      </h3>
-                      <div className="space-y-4 text-base leading-relaxed text-foreground/80 font-light">
-                        {guide.description.map((paragraph, pIndex) => (
-                          <p key={pIndex}>{paragraph}</p>
+            {/* Guides */}
+            <section>
+              <h2 className="font-serif text-3xl sm:text-4xl text-primary font-semibold mb-8">Meet the guides</h2>
+              <div className="space-y-8">
+                {guides.map((guide) => (
+                  <article key={guide.name} className="grid sm:grid-cols-[160px_1fr] gap-6 items-start border-b border-nature-forest/15 pb-8">
+                    <img src={guide.image} alt={`${guide.name}, ${guide.role} at Pearaing Birding Trails`} loading="lazy" className="w-40 h-48 object-cover rounded-lg" />
+                    <div>
+                      <span className="block text-xs uppercase tracking-[0.3em] text-nature-forest font-bold mb-1">{guide.role}</span>
+                      <h3 className="font-serif text-2xl text-primary font-semibold mb-3">{guide.name}</h3>
+                      <div className="space-y-3 text-sm leading-relaxed text-foreground/80">
+                        {guide.description.filter((p) => p.trim()).slice(0, 2).map((paragraph, i) => (
+                          <p key={i} className="whitespace-pre-line">{paragraph}</p>
                         ))}
                       </div>
                     </div>
-                  </div>
-                </section>
-              );
-            })}
-          </div>
+                  </article>
+                ))}
+              </div>
+            </section>
 
-          {/* CTA footer */}
-          <div className="mt-24 lg:mt-32 pt-12 border-t border-nature-forest/15 flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link to="/tours">
-              <Button size="lg" variant="nature" className="uppercase tracking-widest text-xs px-10">
-                View Our Tours
-              </Button>
-            </Link>
-            <Link to="/contact">
-              <Button size="lg" variant="outline" className="uppercase tracking-widest text-xs px-10">
-                Contact Us
-              </Button>
-            </Link>
+            {/* A morning in the field */}
+            <section>
+              <h2 className="font-serif text-3xl sm:text-4xl text-primary font-semibold mb-6">A morning in the field</h2>
+              <p className="text-foreground/80 leading-relaxed mb-6">We usually head out early, when the air is cool and the birds are most active. We walk slowly, stop often, and set up the scope whenever something worth a closer look turns up.</p>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="rounded-lg border border-nature-forest/15 p-6">
+                  <h3 className="font-serif text-xl text-primary font-semibold mb-2">If you're new to birding</h3>
+                  <p className="text-sm leading-relaxed text-foreground/80">No experience needed. We'll show you how to use binoculars, point out what to look and listen for, and go at whatever pace suits you. Questions are always welcome.</p>
+                </div>
+                <div className="rounded-lg border border-nature-forest/15 p-6">
+                  <h3 className="font-serif text-xl text-primary font-semibold mb-2">If you're an experienced birder</h3>
+                  <p className="text-sm leading-relaxed text-foreground/80">Tell us your target species before you come. We'll plan the route around them and spend the time where your chances are best.</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Gallery */}
+            <section>
+              <h2 className="font-serif text-3xl sm:text-4xl text-primary font-semibold mb-6">From our days outside</h2>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {gallery.map((photo) => (
+                  <figure key={photo.alt}>
+                    <img src={photo.src} alt={photo.alt} loading="lazy" className="w-full h-36 md:h-44 object-cover rounded-lg" />
+                    {photo.caption && <figcaption className="mt-2 text-xs text-foreground/70">{photo.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </section>
+
+            {/* CTA */}
+            <div className="pt-8 border-t border-nature-forest/15 flex justify-center">
+              <Link to="/contact#tour-enquiry">
+                <Button size="lg" variant="nature" className="uppercase tracking-widest text-xs px-10">Plan a Birding Trip</Button>
+              </Link>
+            </div>
           </div>
-        </div>
-        </div>
-      </main>
-    </div></>;
+        </main>
+      </div></>;
 };
 export default AboutPage;
