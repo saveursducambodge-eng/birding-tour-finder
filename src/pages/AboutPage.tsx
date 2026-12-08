@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import guidesHero from "@/assets/hero-slide-guides.jpg";
@@ -50,6 +51,25 @@ const gallery: { src: string; alt: string; caption?: string }[] = [
   { src: sarusCranes, alt: "Sarus Cranes in open grassland", caption: "Sarus Cranes" },
 ];
 
+const GuideBio = ({ guide }: { guide: Guide }) => {
+  const [open, setOpen] = useState(false);
+  const bioId = `bio-${guide.surname.toLowerCase()}`;
+  return (
+    <div>
+      <Button type="button" variant="outline" size="sm" aria-expanded={open} aria-controls={bioId} onClick={() => setOpen((o) => !o)}>
+        {open ? "Hide bio" : "Read bio"}
+      </Button>
+      {open && (
+        <div id={bioId} className="mt-4 space-y-3 text-sm leading-relaxed text-foreground/80">
+          {guide.description.map((paragraph, i) => (
+            <p key={i} className="whitespace-pre-line">{paragraph}</p>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
 const AboutPage = () => {
   return <>
       <Helmet>
@@ -88,11 +108,7 @@ const AboutPage = () => {
                     <div>
                       <span className="block text-xs uppercase tracking-[0.3em] text-nature-forest font-bold mb-1">{guide.role}</span>
                       <h3 className="font-serif text-2xl text-primary font-semibold mb-3">{guide.name}</h3>
-                      <div className="space-y-3 text-sm leading-relaxed text-foreground/80">
-                        {guide.description.filter((p) => p.trim()).slice(0, 2).map((paragraph, i) => (
-                          <p key={i} className="whitespace-pre-line">{paragraph}</p>
-                        ))}
-                      </div>
+                      <GuideBio guide={guide} />
                     </div>
                   </article>
                 ))}
