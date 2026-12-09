@@ -15,9 +15,6 @@ const Navigation = () => {
     name: "Home",
     path: "/"
   }, {
-    name: "About Us",
-    path: "/about"
-  }, {
     name: "\u00a0Tours",
     path: "/tours",
     children: [
@@ -37,6 +34,9 @@ const Navigation = () => {
       { name: "Bengal Florican", path: "/bengal-florican" },
       { name: "Prek Toal Sanctuary", path: "/prek-toal" },
     ]
+  }, {
+    name: "About Us",
+    path: "/about"
   }, {
     name: "Conservation",
     path: "/conservation"

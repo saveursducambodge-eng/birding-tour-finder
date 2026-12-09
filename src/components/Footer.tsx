@@ -22,9 +22,9 @@ const socials = [
 type FooterLink = { label: string; to?: string; href?: string };
 const explore: FooterLink[] = [
   { label: "Birding Tours", to: "/tours" },
-  { label: "About Our Guides", to: "/about" },
   { label: "Cambodia Birding Sites", to: "/itineraries" },
   { label: "Cambodia Bird Checklist", to: "/gallery" },
+  { label: "About Our Guides", to: "/about" },
   { label: "Conservation Projects", to: "/conservation" },
   { label: "Join Group Tours", to: "/tours" },
   { label: "Read Testimonials", href: TRIPADVISOR },
