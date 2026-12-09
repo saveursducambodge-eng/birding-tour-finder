@@ -317,7 +317,7 @@ const Homepage = () => {
               <Link key={dest.name} to="/itineraries" className="group relative rounded-lg overflow-hidden aspect-[4/3] shadow-card">
                 <img src={dest.image} alt={dest.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-nature-forest/85 via-nature-forest/20 to-transparent" />
-                <span className="absolute top-2 right-2 bg-background/90 text-foreground text-xs px-2 py-1 rounded">Photo source: Google</span>
+                <span className="absolute top-2 right-2 bg-background/90 text-black text-xs px-2 py-1 rounded">Photo source: Google</span>
                 <div className="absolute bottom-0 left-0 right-0 p-4">
                   <h3 className="font-serif text-base sm:text-lg font-semibold text-primary-foreground">{dest.name}</h3>
                 </div>
