@@ -32,6 +32,7 @@ interface Tour {
   groupSize: string;
   price: string;
   image?: string;
+  imageCredit?: string;
   category: string;
   highlights: string[];
   rating: number;
@@ -600,8 +601,13 @@ The surrounding dry grasslands are home to many species, including Small and Blu
   return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className={FULL_WINDOW_DIALOG}>
         {tour.image && ![2, 3].includes(tour.id) && (
-          <div className="h-[28vh] min-h-[180px] max-h-[320px] overflow-hidden rounded-lg">
+          <div className="relative h-[28vh] min-h-[180px] max-h-[320px] overflow-hidden rounded-lg">
             <img src={tour.image} alt={tour.title} className="w-full h-full object-cover" />
+            {tour.imageCredit && (
+              <span className="absolute bottom-3 right-3 bg-background/90 text-foreground text-xs px-2 py-1 rounded">
+                {tour.imageCredit}
+              </span>
+            )}
           </div>
         )}
         {tour.id === 2 && (

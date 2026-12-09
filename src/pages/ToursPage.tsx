@@ -20,6 +20,7 @@ import pearaingPaintedStorksAsset from "@/assets/pearaing-painted-storks-flock.j
 import pearaingOpenbillStorksFlightAsset from "@/assets/pearaing-openbill-storks-flight.jpg.asset.json";
 
 import bengalFloricanGrasslandTourAsset from "@/assets/bengal-florican-grassland-tour.jpg.asset.json";
+import bengalFloricanGrasslandBirdAsset from "@/assets/bengal-florican-grassland-bird.jpg.asset.json";
 const birdTourHero = birdTourHeroAsset.url;
 const paintedStorksHero = paintedStorksHeroAsset.url;
 import tmatboeyIbis from "@/assets/tmatboey-ibis.jpg";
@@ -233,7 +234,8 @@ export const tours = [{
     difficulty: "Easy",
     groupSize: "2 people",
     price: "$255 Per Person",
-    image: bengalFloricanGrasslandTourAsset.url,
+    image: bengalFloricanGrasslandBirdAsset.url,
+    imageCredit: "Photo source: Google",
     images: [],
     category: "cultural",
     highlights: ["Bengal Florican", "Sarus Crane", "Grassland specialists", "Morning & afternoon options", "Tonle Sap floodplain"],
@@ -642,6 +644,11 @@ const ToursPage = () => {
                     <img src={tour.image} alt={tour.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300 border-double opacity-100 border-0" />
                   </div>
                 ) : null}
+                {tour.imageCredit && (
+                  <span className="absolute top-3 right-3 z-20 bg-background/90 text-foreground text-xs px-2 py-1 rounded">
+                    {tour.imageCredit}
+                  </span>
+                )}
                 {durationLabel && (
                   <span className="absolute bottom-3 left-3 z-20 bg-[#d9722e] text-white text-xs font-semibold tracking-wider px-3 py-1.5 rounded shadow-md pointer-events-none">
                     {durationLabel}
