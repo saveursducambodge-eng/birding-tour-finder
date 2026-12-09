@@ -155,7 +155,7 @@ export const tours = [{
     duration: "Half Day",
     difficulty: "Easy",
     groupSize: "Private tour",
-    price: "From $83 Per Person",
+    price: "From $176 Per Person",
     category: "cultural",
     highlights: ["50+ bird species", "Motorized boat birding", "Koh Khsach floating village", "Kompong Phluk stilt houses", "Morning or afternoon options"],
     rating: 4.5,
