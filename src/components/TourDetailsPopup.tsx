@@ -21,6 +21,7 @@ import beTreed916_1 from "@/assets/be-treed-9-16-1.jpg.asset.json";
 import beTreed916_2 from "@/assets/be-treed-9-16-2.jpg.asset.json";
 import beTreed916_3 from "@/assets/be-treed-9-16-3.jpg.asset.json";
 import beTreed916_4 from "@/assets/be-treed-9-16-4.jpg.asset.json";
+import TourAccordionSection from "@/components/tour/TourAccordionSection";
 import halfDayPearaingWaterbirds from "@/assets/half-day-pearaing-waterbirds.jpg.asset.json";
 interface Tour {
   id: number;
@@ -370,10 +371,8 @@ The surrounding dry grasslands are home to many species, including Small and Blu
             </p>
             </div>
 
-            {/* Tour Overview */}
-            <div>
               {tour.id === 4 && (
-                <div className="grid grid-cols-4 gap-2 mb-4 max-w-2xl">
+                <div className="grid grid-cols-4 gap-2 max-w-2xl">
                   {[atts916_1, atts916_2, atts916_3, atts916_4].map((asset, i) => (
                     <div key={i} className="aspect-[3/4] overflow-hidden rounded-lg">
                       <img
@@ -386,21 +385,17 @@ The surrounding dry grasslands are home to many species, including Small and Blu
                   ))}
                 </div>
               )}
-              <h3 className="font-semibold text-lg mb-3 flex items-center gap-2 text-primary">
-                <Star className="w-5 h-5 text-nature-forest" />
-                Tour Overview
-              </h3>
+
+            <div className="space-y-2">
+            {/* Tour Overview */}
+            <TourAccordionSection title="Tour Overview">
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Begin your day with a 5:30 AM pickup from your hotel in Siem Reap. Head to Ang Trapaeng Thmor, a wetland created as a reservoir during the Angkorian period and rebuilt during the Khmer Rouge regime in 1976. Today, it's managed by the Wildlife Conservation Society as a reserve to protect Sarus Cranes and other wildlife.
               </p>
-            </div>
+            </TourAccordionSection>
 
             {/* Daily Schedule */}
-            <div>
-              <h3 className="font-semibold text-lg mb-3 flex items-center gap-2 text-primary">
-                <Calendar className="w-5 h-5 text-nature-forest" />
-                Full Day Bird Watching at Ang Trapaeng Thmor
-              </h3>
+            <TourAccordionSection title="Tour Itinerary">
               <div className="p-4 bg-muted/50 rounded-lg space-y-2">
                 <p className="text-sm text-muted-foreground"><strong>5:30 AM</strong> – Pick up from the hotel & transfer to Ang Trapaeng Thmor (breakfast packed from Siem Reap).</p>
                 <p className="text-sm text-muted-foreground"><strong>8:30 AM</strong> – Arrive at Reservoir & meet ranger (we will make a few birding stops on the way to the Feeding site of Sarus Crane and have breakfast).</p>
@@ -409,14 +404,10 @@ The surrounding dry grasslands are home to many species, including Small and Blu
                 <p className="text-sm text-muted-foreground"><strong>2:00 PM</strong> – Continue bird watching near the reservoir. Look for grassland species like Amor Stonechat, Pied Bush Chat, Paddyfield Pipit, Red-throated Pipits, Plain Prinia, Yellow-bellied Prinia, Oriental Reed Warbler, and Red Avadavat.</p>
                 <p className="text-sm text-muted-foreground"><strong>4:00 PM</strong> – Arrive back at Siem Reap hotel.</p>
               </div>
-            </div>
+            </TourAccordionSection>
 
             {/* Bird Species Highlights */}
-            <div>
-              <h3 className="font-semibold text-lg mb-3 flex items-center gap-2 text-primary">
-                <Camera className="w-5 h-5 text-nature-forest" />
-                Bird Species You May Encounter
-              </h3>
+            <TourAccordionSection title="Bird Species You May Encounter">
               <div className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
                 <div className="flex items-start gap-2">
                   <div className="w-2 h-2 bg-nature-forest rounded-full mt-2" />
@@ -531,64 +522,48 @@ The surrounding dry grasslands are home to many species, including Small and Blu
                   <span>Asian Openbill</span>
                 </div>
               </div>
-            </div>
+            </TourAccordionSection>
 
-            {/* Tour Details */}
-            <div className="p-6 bg-muted/50 rounded-lg space-y-4">
-              <h3 className="font-semibold text-lg text-primary">Tour Details</h3>
-              
-              <div className="space-y-3">
-                <p className="text-sm">
-                  <strong className="text-nature-forest">Tour Cost:</strong> <span className="text-lg font-semibold text-primary">$350 for two people</span>
-                </p>
-                
-                <div>
-                  <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                    <Utensils className="w-4 h-4 text-green-600" />
-                    Included in the tour cost:
-                  </h4>
+            <TourAccordionSection title="What's Included">
                   <p className="text-sm text-muted-foreground">All transport , road tolls, national park and all reserve entry fees, all meals from Lunch and Breakfast on the first night to breakfast on the day of departure, bottled drinking water, boat trips, services of English-speaking birding guide </p>
-                </div>
-                
-                <div>
-                  <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-orange-600" />
-                    Not included in the tour cost:
-                  </h4>
+            </TourAccordionSection>
+            <TourAccordionSection title="What's Not Included">
                   <p className="text-sm text-muted-foreground">
                     International flights, travel insurance, entry visa, alcoholic and soft drinks, tips, laundry, hotel mini bar, phone calls, and any other items of a personal nature.
                   </p>
-                </div>
-                
+            </TourAccordionSection>
+            <TourAccordionSection title="Important Information">
+                <div className="space-y-3">
                 <div>
                   <h4 className="font-semibold text-sm mb-2">Physical effort:</h4>
                   <p className="text-sm text-muted-foreground">
                     This trip does not require any great physical effort in terms of long uphill hikes, but does require that participants are fit enough to walk, sometimes for 2 kilometres in hot conditions. The walking is mostly on a flat landscape, but some walking on even ground is needed to search for some key species. The physical effort required is well within the capabilities of most healthy people with the ability to deal with tropical climates.
                   </p>
                 </div>
-                
                 <div>
                   <h4 className="font-semibold text-sm mb-2">Weather:</h4>
                   <p className="text-sm text-muted-foreground">
                     Hot and dry weather is expected throughout this tour. There is always the possibility of a shower or two, given the world's changing climate, but it is likely to be dry most, if not all, of the time. Midday temperatures are likely to be very hot, but most of the woodland sites we visit have low humidity. Wetland sites, however, can be fairly humid by their very nature. The tour has been paced so that we have plenty of time and are not forced to be birding throughout the heat of the day to see most of the birds.
                   </p>
                 </div>
-                
-                <div>
-                  <h4 className="font-semibold text-sm mb-2">Food:</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Khmer cuisine is similar to most Southeast Asian cooking, but rather less spicy. The traditional cuisine of the country is recovering after much of the knowledge being lost through the years of war here, but staff at the lodges we visit cook a wide variety of good local food. The former French influence manifests itself in the fact that good bread is available in many areas, and for those who like beer, there is a surprisingly wide range of local brews to try.
-                  </p>
                 </div>
-                
-                <div>
-                  <h4 className="font-semibold text-sm mb-2">Note:</h4>
+            </TourAccordionSection>
+            <TourAccordionSection title="What to Bring">
                   <p className="text-sm text-muted-foreground">
                     Other things to bring: hat, sunglasses, sunscreen, insect repellent, and binoculars.
                   </p>
-                </div>
-              </div>
+            </TourAccordionSection>
+            <TourAccordionSection title="Additional Information">
+                <h4 className="font-semibold text-sm mb-2">Food:</h4>
+                  <p className="text-sm text-muted-foreground">
+                    Khmer cuisine is similar to most Southeast Asian cooking, but rather less spicy. The traditional cuisine of the country is recovering after much of the knowledge being lost through the years of war here, but staff at the lodges we visit cook a wide variety of good local food. The former French influence manifests itself in the fact that good bread is available in many areas, and for those who like beer, there is a surprisingly wide range of local brews to try.
+                  </p>
+            </TourAccordionSection>
             </div>
+
+            <p className="text-sm">
+              <strong className="text-nature-forest">Tour Cost:</strong> <span className="text-lg font-semibold text-primary">$350 for two people</span>
+            </p>
 
             {/* Book Now Button */}
             <div className="pt-4 border-t">
@@ -673,19 +648,24 @@ The surrounding dry grasslands are home to many species, including Small and Blu
           </div>
           )}
 
-          {/* Description */}
+          {tour.id === 1 && (
+            <img
+              src={halfDayPearaingWaterbirds.url}
+              alt="Waterbirds at Pearaing Biodiversity Conservation Center"
+              loading="lazy"
+              className="w-32 h-auto sm:w-40 rounded-lg shadow-md"
+            />
+          )}
+
+          {/* Tour sections: collapsed by default, content stays in the page */}
+          <div className="space-y-2">
+          <TourAccordionSection title="Tour Overview">
           <div className="space-y-4">
             <div className="text-muted-foreground leading-relaxed space-y-4">
               {tour.description.split('\n\n').map((paragraph, index) => {
                 if (tour.id === 1 && index === 1) {
                   return (
                     <div key={index} className="space-y-3">
-                      <img
-                        src={halfDayPearaingWaterbirds.url}
-                        alt="Waterbirds at Pearaing Biodiversity Conservation Center"
-                        loading="lazy"
-                        className="w-32 h-auto sm:w-40 rounded-lg shadow-md"
-                      />
                       <p>{paragraph}</p>
                     </div>
                   );
@@ -715,6 +695,8 @@ The surrounding dry grasslands are home to many species, including Small and Blu
                 );
               })}
             </div>
+          </div>
+          </TourAccordionSection>
           </div>
 
           {/* Best Season */}
@@ -893,111 +875,110 @@ The surrounding dry grasslands are home to many species, including Small and Blu
             </>
           )}
 
-          {tour.bestSeason && <div className="p-4 bg-green-50 dark:bg-green-950/20 rounded-lg">
-              <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-green-600" />
-                Best Season
-              </h4>
-              <p className="text-sm text-muted-foreground">{tour.bestSeason}</p>
-            </div>}
 
-          {/* Schedule */}
-          {tour.schedule && <div>
-              <h3 className="font-semibold text-lg mb-3 flex items-center gap-2 text-primary">
-                <Calendar className="w-5 h-5 text-nature-forest" />
-                Itinerary
-              </h3>
-              <div className="space-y-3">
-                {Object.entries(tour.schedule).map(([time, activity]) => <div key={time} className="p-4 bg-muted/50 rounded-lg">
-                    <p className="text-sm font-semibold text-primary mb-1">{time.replace("🌅 ", "")}</p>
-                    <p className="text-sm text-muted-foreground">{activity}</p>
-                  </div>)}
-              </div>
-            </div>}
-
-          {/* Bird Species */}
-          {tour.birdSpecies && tour.birdSpecies.length > 0 && <div>
-              <h3 className="font-semibold text-lg mb-3 text-primary">Bird Species You May Encounter</h3>
+          <div className="space-y-2">
+          {tour.birdSpecies && tour.birdSpecies.length > 0 && (
+            <TourAccordionSection title="Bird Species You May Encounter">
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm text-muted-foreground">
                 {tour.birdSpecies.map((species, index) => <div key={index} className="flex items-start gap-2">
                     <div className="w-2 h-2 bg-nature-forest rounded-full mt-2" />
                     <span>{species}</span>
                   </div>)}
               </div>
-            </div>}
+            </TourAccordionSection>
+          )}
 
-          {/* Highlights */}
-          {tour.highlights && tour.highlights.length > 0 && <div>
-              <h3 className="font-semibold text-lg mb-3 text-primary">Tour Highlights</h3>
+          {tour.highlights && tour.highlights.length > 0 && (
+            <TourAccordionSection title="Tour Highlights">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {tour.highlights.map((highlight, index) => <div key={index} className="flex items-center gap-2 text-sm">
                     <div className="w-2 h-2 bg-nature-forest rounded-full" />
                     <span className="text-muted-foreground">{highlight}</span>
                   </div>)}
               </div>
-            </div>}
+            </TourAccordionSection>
+          )}
 
-          {/* Tour Details */}
-          <div className="p-6 bg-muted/50 rounded-lg space-y-4">
-            <h3 className="font-semibold text-lg text-primary">Tour Details</h3>
-            
-            <div className="space-y-3">
-              <p className="text-sm">
-                <strong className="text-nature-forest">Tour Cost:</strong> <span className="text-lg font-semibold text-primary">{tour.price}</span>
-              </p>
-              
-              {tour.included && <div>
-                  <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                    <Utensils className="w-4 h-4 text-green-600" />
-                    Included in the tour cost:
-                  </h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    {tour.included.map((item, index) => <li key={index} className="flex items-start gap-2">
-                        <span className="text-green-600 mt-0.5">•</span>
-                        <span className="">{item}</span>
-                      </li>)}
-                  </ul>
-                </div>}
-              
-              {tour.notIncluded && <div>
-                  <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-orange-600" />
-                    Not included in the tour cost:
-                  </h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    {tour.notIncluded.map((item, index) => <li key={index} className="flex items-start gap-2">
-                        <span className="text-orange-600 mt-0.5">•</span>
-                        <span>{item}</span>
-                      </li>)}
-                  </ul>
-                </div>}
+          {tour.schedule && (
+            <TourAccordionSection title="Tour Itinerary">
+              <div className="space-y-3">
+                {Object.entries(tour.schedule).map(([time, activity]) => <div key={time} className="p-4 bg-muted/50 rounded-lg">
+                    <p className="text-sm font-semibold text-primary mb-1">{time.replace("🌅 ", "")}</p>
+                    <p className="text-sm text-muted-foreground">{activity}</p>
+                  </div>)}
+              </div>
+            </TourAccordionSection>
+          )}
 
-              {tour.accommodation && <div>
-                  <h4 className="font-semibold text-sm mb-2">Accommodation:</h4>
-                  <p className="text-sm text-muted-foreground">{tour.accommodation}</p>
-                </div>}
-              
-              {tour.physicalEffort && <div>
-                  <h4 className="font-semibold text-sm mb-2">Physical effort:</h4>
-                  <p className="text-sm text-muted-foreground">{tour.physicalEffort}</p>
-                </div>}
-              
-              {tour.weather && <div>
-                  <h4 className="font-semibold text-sm mb-2">Weather:</h4>
-                  <p className="text-sm text-muted-foreground">{tour.weather}</p>
-                </div>}
-              
-              {tour.food && <div>
-                  <h4 className="font-semibold text-sm mb-2">Food:</h4>
-                  <p className="text-sm text-muted-foreground">{tour.food}</p>
-                </div>}
-              
-              {tour.thingsToBring && <div>
-                  <h4 className="font-semibold text-sm mb-2">Note:</h4>
-                  <p className="text-sm text-muted-foreground">{tour.thingsToBring}</p>
-                </div>}
-            </div>
+          {tour.included && (
+            <TourAccordionSection title="What's Included">
+              <ul className="text-sm text-muted-foreground space-y-1">
+                {tour.included.map((item, index) => <li key={index} className="flex items-start gap-2">
+                    <span className="text-green-600 mt-0.5">•</span>
+                    <span>{item}</span>
+                  </li>)}
+              </ul>
+            </TourAccordionSection>
+          )}
+
+          {tour.notIncluded && (
+            <TourAccordionSection title="What's Not Included">
+              <ul className="text-sm text-muted-foreground space-y-1">
+                {tour.notIncluded.map((item, index) => <li key={index} className="flex items-start gap-2">
+                    <span className="text-orange-600 mt-0.5">•</span>
+                    <span>{item}</span>
+                  </li>)}
+              </ul>
+            </TourAccordionSection>
+          )}
+
+          {(tour.bestSeason || tour.accommodation || tour.physicalEffort || tour.weather) && (
+            <TourAccordionSection title="Important Information">
+              <div className="space-y-3">
+                {tour.bestSeason && <div>
+                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-green-600" />
+                      Best Season
+                    </h4>
+                    <p className="text-sm text-muted-foreground">{tour.bestSeason}</p>
+                  </div>}
+                {tour.accommodation && <div>
+                    <h4 className="font-semibold text-sm mb-2">Accommodation:</h4>
+                    <p className="text-sm text-muted-foreground">{tour.accommodation}</p>
+                  </div>}
+                {tour.physicalEffort && <div>
+                    <h4 className="font-semibold text-sm mb-2">Physical effort:</h4>
+                    <p className="text-sm text-muted-foreground">{tour.physicalEffort}</p>
+                  </div>}
+                {tour.weather && <div>
+                    <h4 className="font-semibold text-sm mb-2">Weather:</h4>
+                    <p className="text-sm text-muted-foreground">{tour.weather}</p>
+                  </div>}
+              </div>
+            </TourAccordionSection>
+          )}
+
+          {tour.thingsToBring && (
+            <TourAccordionSection title="What to Bring">
+              <p className="text-sm text-muted-foreground">{tour.thingsToBring}</p>
+            </TourAccordionSection>
+          )}
+
+          {tour.food && (
+            <TourAccordionSection title="Additional Information">
+              <div className="space-y-3">
+                {tour.food && <div>
+                    <h4 className="font-semibold text-sm mb-2">Food:</h4>
+                    <p className="text-sm text-muted-foreground">{tour.food}</p>
+                  </div>}
+              </div>
+            </TourAccordionSection>
+          )}
           </div>
+
+          <p className="text-sm">
+            <strong className="text-nature-forest">Tour Cost:</strong> <span className="text-lg font-semibold text-primary">{tour.price}</span>
+          </p>
 
           {/* Book Now Button */}
           <div className="pt-4 border-t">
