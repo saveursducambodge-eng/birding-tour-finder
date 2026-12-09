@@ -6,8 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import PageHero from "@/components/PageHero";
 import Navigation from "@/components/Navigation";
-import bengalFloricanHeroAsset from "@/assets/bengal-florican-clean.jpg.asset.json";
-const bengalFloricanHero = bengalFloricanHeroAsset.url;
+import planYourTripHeronAsset from "@/assets/plan-your-trip-heron-flight.jpg.asset.json";
 
 const ItinerariesPage = () => {
   const itineraries = [
@@ -98,7 +97,7 @@ const ItinerariesPage = () => {
     <div className="min-h-screen bg-gradient-to-br from-sage-light to-nature-earth/20">
       <Navigation />
 
-      <div className="pt-16"><PageHero image={bengalFloricanHero} title="View Itineraries" subtitle="Ideas for birding trips in Cambodia, from one day to a whole month" imageAlt="Bengal Florican in grassland" /></div>
+      <div className="pt-16"><PageHero image={planYourTripHeronAsset.url} title="View Itineraries" subtitle="Ideas for birding trips in Cambodia, from one day to a whole month" imageAlt="Heron flying among trees and fishing nets over the water" /></div>
 
       {/* Intro */}
       <section className="py-12 sm:py-16 lg:py-20 px-4 max-w-6xl mx-auto">
