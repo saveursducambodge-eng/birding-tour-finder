@@ -37,7 +37,7 @@ const BirdingSitesMap = () => {
       { name: 'Chan Kran Roey', coords: [13.55, 103.85] as [number, number], species: 'Coral-billed Ground Cuckoo' },
       { name: 'Bengal Florican Grassland', coords: [12.85, 104.2] as [number, number], species: 'Bengal Florican' },
       { name: 'BeTreed Adventure', coords: [13.58, 105.0] as [number, number], species: 'Forest birds' },
-      { name: 'Tmatboey', coords: [13.4, 104.8] as [number, number], species: 'Giant Ibis' },
+      { name: 'Russey Treb', coords: [13.4, 104.8] as [number, number], species: 'Giant Ibis' },
       { name: 'Beong Toal Vulture Restaurant', coords: [13.2, 105.35] as [number, number], species: 'Red-headed Vulture' },
       { name: 'Kratie', coords: [12.49, 106.02] as [number, number], species: 'Mekong Wagtail' },
       { name: 'Dak Dam', coords: [12.35, 107.25] as [number, number], species: 'Highland birds' },

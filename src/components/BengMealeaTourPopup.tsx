@@ -168,7 +168,7 @@ const BengMealeaTourPopup = ({ isOpen, onClose }: BengMealeaTourPopupProps) => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-foreground">🌿 Green Season (May – October)</h4>
-                  <p>Lush jungle and dramatic scenery, fewer tourists. Beng Mealea is especially beautiful during the rainy season with vibrant greenery.</p>
+                  <p>Lush jungle and dramatic scenery, fewer tourists. Beng Mealea is especially beautiful during the rainy season when the forest is green.</p>
                 </div>
               </div>
             </div>

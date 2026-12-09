@@ -90,7 +90,7 @@ const PreahVihearFullDayTourPopup = ({ isOpen, onClose }: PreahVihearFullDayTour
                     <Mountain className="w-3.5 h-3.5 text-primary" /> Cliff-Top Viewpoint
                   </p>
                   <ul className="text-muted-foreground space-y-1 text-base ml-6">
-                    <li>• Enjoy breathtaking views over Cambodia and Thailand plains</li>
+                    <li>• Enjoy wide views over the plains of Cambodia and Thailand</li>
                     <li>• One of the most dramatic viewpoints in Southeast Asia</li>
                   </ul>
                 </div>

@@ -43,7 +43,7 @@ const PreahVihearTourPopup = ({ isOpen, onClose }: PreahVihearTourPopupProps) =>
                 Your adventure begins with an early morning departure from Siem Reap, venturing into the heart of rural Cambodia. As you journey towards Preah Vihear Province, you'll make a captivating stop at local market, where you can explore a typical Cambodian village market and experience authentic local life.
               </p>
               <p className="text-muted-foreground leading-relaxed text-justify mt-3 text-base">
-                The highlight of the day awaits at the 11th-century Boeng Mealea Temple, considered a prototype of the iconic Angkor Wat. Hidden deep in the jungle, this lesser-known site built by King Suryavarman II offers a truly adventurous exploration.
+                The highlight of the day awaits at the 11th-century Boeng Mealea Temple, considered a prototype of the iconic Angkor Wat. Hidden deep in the jungle, this lesser-known site built by King Suryavarman II makes for an adventurous visit.
               </p>
               <p className="text-muted-foreground leading-relaxed text-justify mt-3 text-base">
                 Your cultural journey continues with a visit to the remote Koh Ker temple complex, an archaeological marvel that once served as the 10th-century capital of the Khmer Empire.
@@ -67,7 +67,7 @@ const PreahVihearTourPopup = ({ isOpen, onClose }: PreahVihearTourPopupProps) =>
             <div>
               <h4 className="font-serif text-md font-semibold text-nature-forest mb-2">Day 2: Preah Vihear – Anlong Veng – Siem Reap</h4>
               <p className="text-muted-foreground leading-relaxed text-justify text-base">
-                Rise early to visit the crown jewel of your tour—the magnificent Preah Vihear Temple. This UNESCO World Heritage Site, perched atop a 525-meter cliff, offers breathtaking views over the plains of Cambodia and the mountains of Thailand. Built during the height of the Khmer Empire, its impressive architecture and dramatic setting make it an unforgettable experience.
+                Rise early to visit the crown jewel of your tour—the magnificent Preah Vihear Temple. This UNESCO World Heritage Site, perched atop a 525-meter cliff, offers wide views over the plains of Cambodia and the mountains of Thailand. Built during the height of the Khmer Empire, its impressive architecture and dramatic setting make it a highlight of any trip to Cambodia.
               </p>
               <p className="text-muted-foreground leading-relaxed text-justify mt-3 text-base">
                 After lunch, begin your return journey to Siem Reap with a meaningful historical stop at Ta Mok's House in Anlong Veng. From there, continue with a short drive to Pol Pot's cremation site. Pol Pot, leader of the Khmer Rouge, ruled Cambodia as Prime Minister of Democratic Kampuchea from 1976 to 1979. This visit provides a sobering insight into Cambodia's recent history and the impact of the Khmer Rouge era.

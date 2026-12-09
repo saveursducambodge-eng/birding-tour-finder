@@ -52,7 +52,7 @@ const TenDayGrandTourPopup = ({ isOpen, onClose }: TenDayGrandTourPopupProps) =>
             <div>
               <h4 className="font-serif text-md font-semibold text-nature-forest mb-2">Day 3–4: Battambang</h4>
               <p className="text-muted-foreground leading-relaxed text-justify text-base">
-                Travel to Battambang. Explore the Bamboo Train, Phnom Sampeau bat caves, Wat Banan temple, and traditional village workshops. Enjoy the charming colonial architecture and vibrant local food scene.
+                Travel to Battambang. Explore the Bamboo Train, Phnom Sampeau bat caves, Wat Banan temple, and traditional village workshops. Enjoy the charming colonial architecture and lively local food scene.
               </p>
             </div>
             <Separator />

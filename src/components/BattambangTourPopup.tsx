@@ -31,7 +31,7 @@ const BattambangTourPopup = ({ isOpen, onClose }: BattambangTourPopupProps) => {
             <div>
               <h3 className="font-serif font-semibold text-foreground text-lg">Tour Overview</h3>
               <p className="text-muted-foreground leading-relaxed text-justify text-base mt-2">
-                Explore Battambang, Cambodia's charming second city, known for its French colonial architecture, vibrant arts scene, and the iconic Bamboo Train. This 3-day adventure takes you through ancient temples, bat caves, rural villages, and some of Cambodia's most authentic cultural experiences.
+                Explore Battambang, Cambodia's charming second city, known for its French colonial architecture, lively arts scene, and the iconic Bamboo Train. This 3-day adventure takes you through ancient temples, bat caves, rural villages, and some of Cambodia's most authentic cultural experiences.
               </p>
             </div>
 
@@ -62,7 +62,7 @@ const BattambangTourPopup = ({ isOpen, onClose }: BattambangTourPopupProps) => {
             <div>
               <h4 className="font-serif text-md font-semibold text-nature-forest mb-2">Day 3: Battambang to Siem Reap</h4>
               <p className="text-muted-foreground leading-relaxed text-justify text-base">
-                Morning visit to Ek Phnom temple ruins and the nearby countryside. Explore the vibrant Battambang morning market for local breakfast and fresh produce. Depart for Siem Reap with a stop at the Pursat area if time permits. Arrive back in Siem Reap by late afternoon.
+                Morning visit to Ek Phnom temple ruins and the nearby countryside. Explore the busy Battambang morning market for local breakfast and fresh produce. Depart for Siem Reap with a stop at the Pursat area if time permits. Arrive back in Siem Reap by late afternoon.
               </p>
             </div>
 
@@ -113,7 +113,7 @@ const BattambangTourPopup = ({ isOpen, onClose }: BattambangTourPopupProps) => {
                 <UtensilsCrossed className="w-4 h-4 text-primary" /> Food
               </h4>
               <p className="text-muted-foreground leading-relaxed text-justify text-base">
-                Battambang is considered the rice bowl of Cambodia and is famous for its delicious oranges and fresh produce. The local food scene is excellent with authentic Khmer cuisine, French-influenced bakeries, and vibrant market food.
+                Battambang is considered the rice bowl of Cambodia and is famous for its delicious oranges and fresh produce. The local food scene is excellent with authentic Khmer cuisine, French-influenced bakeries, and good market food.
               </p>
             </div>
 

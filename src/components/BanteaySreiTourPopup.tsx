@@ -27,7 +27,7 @@ const BanteaySreiTourPopup = ({ isOpen, onClose }: BanteaySreiTourPopupProps) =>
                     Discover the finest masterpieces of Khmer art and architecture on this full-day journey through the Grand Circuit and the legendary Banteay Srei temple. This tour takes you beyond the usual Angkor highlights into a deeper exploration of Cambodia's ancient heritage.
                   </p>
                   <p className="text-muted-foreground leading-relaxed text-left">
-                    From intricate pink sandstone carvings to jungle-wrapped ruins, this tour offers a perfect blend of history, culture, and stunning photo opportunities—all guided by a knowledgeable local expert.
+                    From intricate pink sandstone carvings to jungle-wrapped ruins, this tour combines history, culture, and plenty of good photo stops—all guided by a knowledgeable local expert.
                   </p>
               </div>
 
@@ -46,7 +46,7 @@ const BanteaySreiTourPopup = ({ isOpen, onClose }: BanteaySreiTourPopupProps) =>
                     "Discover Neak Pean – a unique island temple surrounded by four pools",
                     "Visit Ta Som – a charming temple with a famous tree-entwined gateway",
                     "Explore East Mebon – an impressive temple built on an artificial island",
-                    "Visit Pre Rup – a stunning temple offering panoramic views of the surrounding jungle",
+                    "Visit Pre Rup – a temple offering panoramic views of the surrounding jungle",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <Sun className="w-4 h-4 text-primary mt-0.5 shrink-0" />

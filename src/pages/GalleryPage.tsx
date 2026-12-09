@@ -190,7 +190,7 @@ const GalleryPage = () => {
   return <>
       <Helmet>
         <title>Bird & Wildlife Photo Gallery | Cambodia | Pearaing Birding Trails</title>
-        <meta name="description" content="Browse stunning photos of Cambodia's rare birds, wildlife, and tour destinations. Giant Ibis, Bengal Florican, Angkor Wat, and more." />
+        <meta name="description" content="Browse photos of Cambodia's rare birds, wildlife, and tour destinations. Giant Ibis, Bengal Florican, Angkor Wat, and more." />
         <link rel="canonical" href="https://pearaing.com/gallery" />
         <meta property="og:title" content="Bird & Wildlife Photo Gallery | Cambodia" />
         <meta property="og:description" content="Browse photos of Cambodia's rare birds, wildlife, and tour destinations, from Giant Ibis to Angkor Wat." />

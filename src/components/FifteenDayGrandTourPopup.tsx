@@ -31,7 +31,7 @@ const FifteenDayGrandTourPopup = ({ isOpen, onClose }: FifteenDayGrandTourPopupP
             <div>
               <h3 className="font-serif font-semibold text-foreground text-lg">Tour Overview</h3>
               <p className="text-muted-foreground leading-relaxed text-justify text-base mt-2">
-                The ultimate Cambodia experience — 15 days covering every corner of this extraordinary kingdom. From the legendary temples of Angkor to the pristine beaches of Sihanoukville, the remote northeast, the colonial cities, and the vibrant capital. This comprehensive journey reveals the full depth of Cambodia's history, culture, nature, and warm hospitality.
+                The ultimate Cambodia experience — 15 days covering every corner of this extraordinary kingdom. From the legendary temples of Angkor to the pristine beaches of Sihanoukville, the remote northeast, the colonial cities, and the capital. This comprehensive journey reveals the full depth of Cambodia's history, culture, nature, and warm hospitality.
               </p>
             </div>
 

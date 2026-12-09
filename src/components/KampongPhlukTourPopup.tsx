@@ -54,7 +54,7 @@ const KampongPhlukTourPopup = ({ isOpen, onClose }: KampongPhlukTourPopupProps) 
                 </h3>
                 <ul className="space-y-2 text-muted-foreground text-sm text-left">
                   {[
-                    "Visit Kampong Phluk – a stunning stilted village rising above the waters of Tonle Sap",
+                    "Visit Kampong Phluk – a striking stilted village rising above the waters of Tonle Sap",
                     "Boat ride through the flooded mangrove forest – an otherworldly natural landscape",
                     "Observe daily life in a floating community – fishing, farming, and local traditions",
                     "Learn about the unique ecosystem of Tonle Sap – Southeast Asia's largest freshwater lake",

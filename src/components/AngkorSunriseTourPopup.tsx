@@ -34,10 +34,10 @@ const AngkorSunriseTourPopup = ({ isOpen, onClose }: AngkorSunriseTourPopupProps
                 Skip the crowds, capture incredible photos, and experience Angkor Wat at its most magical—guided by someone who knows every hidden path.
               </p>
               <p className="text-muted-foreground leading-relaxed text-base">
-                Most visitors arrive around 9:00 AM, when the site is already crowded and the light is harsh. Our Angkor Wat Sunrise Tour gets you there early—around 4:15 AM—so you can enjoy peaceful surroundings, soft morning light, and truly unforgettable views.
+                Most visitors arrive around 9:00 AM, when the site is already crowded and the light is harsh. Our Angkor Wat Sunrise Tour gets you there early—around 4:15 AM—so you can enjoy peaceful surroundings, soft morning light, and the best views of the day.
               </p>
               <p className="text-muted-foreground leading-relaxed text-base">
-                This tour includes expert guiding, visits to four major temples—Angkor Wat, Ta Prohm, Bayon Temple, and Angkor Thom—as well as comfortable transportation with hotel pickup. You'll return with stunning photos and a deeper understanding of Cambodia's most iconic heritage site.
+                This tour includes expert guiding, visits to four major temples—Angkor Wat, Ta Prohm, Bayon Temple, and Angkor Thom—as well as comfortable transportation with hotel pickup. You'll return with great photos and a deeper understanding of Cambodia's most iconic heritage site.
               </p>
             </div>
 
@@ -52,14 +52,14 @@ const AngkorSunriseTourPopup = ({ isOpen, onClose }: AngkorSunriseTourPopupProps
               {[
                 { time: "4:15 AM – 4:35 AM", title: "Hotel Pickup", desc: "Your comfortable, air-conditioned vehicle will pick you up from your hotel. It's an early start—but absolutely worth it." },
                 { time: "5:30 AM", title: "Enter Angkor Wat in the Dark", desc: "Begin your visit through a quieter eastern entrance, away from the main crowds. Walk through ancient corridors illuminated by your flashlight, surrounded by intricate bas-relief carvings." },
-                { time: "6:00 AM", title: "Sunrise at Angkor Wat", desc: "Take your position by one of the reflecting pools as the sun rises behind the temple's iconic towers. Watch the sky come alive with color and see the temple reflected in the still water—an unforgettable moment and a perfect photo opportunity." },
+                { time: "6:00 AM", title: "Sunrise at Angkor Wat", desc: "Take your position by one of the reflecting pools as the sun rises behind the temple's iconic towers. Watch the sky come alive with color and see the temple reflected in the still water—a calm moment and a great time for photos." },
                 { time: "6:30 AM – 8:30 AM", title: "Explore Angkor Wat", desc: "Spend time discovering the temple's inner galleries, chambers, and upper terraces. Your guide will bring the carvings and history of the Khmer Empire to life with fascinating stories and insights." },
                 { time: "9:00 AM", title: "Optional Breakfast Break", desc: "Enjoy a short rest and breakfast (optional and not included)." },
                 { time: "9:30 AM", title: "Visit Ta Prohm", desc: "Explore the famous \"Tomb Raider temple,\" where giant tree roots intertwine with ancient ruins, creating one of the most photogenic sites in the Angkor complex." },
                 { time: "10:30 AM", title: "Angkor Thom", desc: "Enter the ancient city of Angkor Thom, passing the Terrace of the Elephants and the Terrace of the Leper King." },
                 { time: "11:00 AM", title: "Bayon Temple", desc: "Discover the iconic smiling stone faces of Bayon—over 200 massive carvings that continue to intrigue visitors and historians alike." },
                 { time: "11:30 AM", title: "South Gate of Angkor Thom", desc: "Walk past rows of stone gods and demons lining the causeway—an impressive and symbolic entrance to the ancient city." },
-                { time: "12:30 PM – 1:30 PM", title: "Return to Hotel", desc: "Head back to your hotel with unforgettable memories and a camera full of stunning photos." },
+                { time: "12:30 PM – 1:30 PM", title: "Return to Hotel", desc: "Head back to your hotel with a camera full of photos." },
               ].map((item, i) => (
                 <div key={i} className="flex gap-4">
                   <div className="flex-shrink-0 w-36 md:w-44">
@@ -85,7 +85,7 @@ const AngkorSunriseTourPopup = ({ isOpen, onClose }: AngkorSunriseTourPopupProps
                 { phase: "Early Morning (4:15 AM – 6:00 AM)", items: ["Hotel pickup in a comfortable, air-conditioned vehicle", "Arrival at Angkor Archaeological Park", "Enter Angkor Wat via the quieter eastern entrance", "Walk through ancient corridors using a flashlight"] },
                 { phase: "Sunrise Experience (6:00 AM – 8:30 AM)", items: ["Watch the sunrise over Angkor Wat from the reflecting (library) pool", "Receive basic photography guidance from your guide", "Enjoy a two-hour, in-depth exploration of the temple", "Discover the stories behind the intricate bas-relief carvings"] },
                 { phase: "Temple Exploration (9:00 AM – 12:00 PM)", items: ["Optional breakfast break (not included)", "Explore the jungle-covered temple of Ta Prohm", "Visit the ancient city of Angkor Thom", "Discover Bayon Temple, famous for its 200+ stone faces", "Walk through the South Gate lined with gods and demons"] },
-                { phase: "Return Journey (12:30 PM – 1:30 PM)", items: ["Relax on a comfortable drive back to your hotel", "Time to rest and reflect on an unforgettable morning at Angkor"] },
+                { phase: "Return Journey (12:30 PM – 1:30 PM)", items: ["Relax on a comfortable drive back to your hotel", "Time to rest and look back on your morning at Angkor"] },
               ].map((section, i) => (
                 <div key={i} className="bg-muted/50 rounded-lg p-4">
                   <h4 className="font-semibold text-foreground text-sm mb-2">{section.phase}</h4>
@@ -108,7 +108,7 @@ const AngkorSunriseTourPopup = ({ isOpen, onClose }: AngkorSunriseTourPopupProps
               Discover Our Angkor Wat Tours – Complete Tour Collection
             </h3>
             <p className="text-muted-foreground leading-relaxed mb-4 text-base">
-              After planning thousands of trips to Cambodia, one thing is clear: not all Angkor tours are created equal. Some rush you through in just a few hours, while others charge premium prices for a basic experience. Here's what truly makes the difference…
+              After planning thousands of trips to Cambodia, one thing is clear: not all Angkor tours are created equal. Some rush you through in just a few hours, while others charge premium prices for a basic experience. Here's what really makes the difference…
             </p>
             <div className="space-y-3">
               {[

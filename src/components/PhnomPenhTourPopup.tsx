@@ -31,7 +31,7 @@ const PhnomPenhTourPopup = ({ isOpen, onClose }: PhnomPenhTourPopupProps) => {
             <div>
               <h3 className="font-serif font-semibold text-foreground text-lg">Tour Overview</h3>
               <p className="text-muted-foreground leading-relaxed text-justify text-base mt-2">
-                Discover Cambodia's vibrant capital city over two action-packed days. From the magnificent Royal Palace and Silver Pagoda to the sobering Tuol Sleng Genocide Museum and Killing Fields, this tour provides a comprehensive exploration of Phnom Penh's rich history, stunning architecture, and dynamic modern culture.
+                Discover Cambodia's capital over two full days. From the magnificent Royal Palace and Silver Pagoda to the sobering Tuol Sleng Genocide Museum and Killing Fields, this tour provides a comprehensive exploration of Phnom Penh's history, architecture, and modern city life.
               </p>
             </div>
 
@@ -44,7 +44,7 @@ const PhnomPenhTourPopup = ({ isOpen, onClose }: PhnomPenhTourPopupProps) => {
             <div>
               <h4 className="font-serif text-md font-semibold text-nature-forest mb-2">Day 1: Royal Palace & Historical Sites</h4>
               <p className="text-muted-foreground leading-relaxed text-justify text-base">
-                Begin at the stunning Royal Palace and Silver Pagoda complex, home to the Emerald Buddha and a floor of 5,000 silver tiles. Visit the National Museum, showcasing the world's finest collection of Khmer sculpture. Afternoon visit to the sobering Tuol Sleng Genocide Museum (S-21) and the Choeung Ek Killing Fields memorial. Evening stroll along the scenic Riverside promenade.
+                Begin at the Royal Palace and Silver Pagoda complex, home to the Emerald Buddha and a floor of 5,000 silver tiles. Visit the National Museum, showcasing the world's finest collection of Khmer sculpture. Afternoon visit to the sobering Tuol Sleng Genocide Museum (S-21) and the Choeung Ek Killing Fields memorial. Evening stroll along the scenic Riverside promenade.
               </p>
             </div>
 
