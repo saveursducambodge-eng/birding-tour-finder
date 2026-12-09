@@ -21,6 +21,7 @@ import heroPaintedStorksFlight from "@/assets/hero-painted-storks-flight.jpg.ass
 import prekToalNestingWaterbirds from "@/assets/prek-toal-biosphere-nesting-waterbirds.jpg.asset.json";
 import keoSeimaMondulkiriHills from "@/assets/keo-seima-mondulkiri-dak-dam-hills.jpg.asset.json";
 import russeyTrebForest from "@/assets/russey-treb-forest.jpg.asset.json";
+import westernSiemPangLandscape from "@/assets/western-siem-pang-landscape.jpg.asset.json";
 import kratieMekongDolphins from "@/assets/kratie-mekong-dolphins.jpg.asset.json";
 import heroPondHeronLilies from "@/assets/hero-pond-heron-lilies.jpg.asset.json";
 import heroGlossyIbises from "@/assets/hero-glossy-ibises.jpg.asset.json";
@@ -99,7 +100,7 @@ const whyChoose = [
 const destinations = [
   { name: "Siem Reap & Angkor", image: angkorWatSunset },
   { name: "Prek Toal Biosphere Reserve", image: prekToalNestingWaterbirds.url },
-  { name: "Western Siem Pang", image: heroGlossyIbises.url },
+  { name: "Western Siem Pang", image: westernSiemPangLandscape.url },
   { name: "Russey Treb", image: russeyTrebForest.url },
   { name: "Kratie", image: kratieMekongDolphins.url },
   { name: "Keo Seima, Mondulkiri", image: keoSeimaMondulkiriHills.url },
