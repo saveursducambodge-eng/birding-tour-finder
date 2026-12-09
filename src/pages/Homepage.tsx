@@ -30,7 +30,7 @@ const bird1 = bird1Asset.url;
 import angkorWatSunsetAsset from "@/assets/angkor-wat-sunset.jpg.asset.json";
 const angkorWatSunset = angkorWatSunsetAsset.url;
 import bird2 from "@/assets/prek-toal-storks.jpg";
-import bird3 from "@/assets/bird-3.jpg";
+import bengalFloricanGrasslandBirdAsset from "@/assets/bengal-florican-grassland-bird.jpg.asset.json";
 import bird4 from "@/assets/sarus-cranes.jpg";
 import bird5 from "@/assets/prek-toal-waterbird-sanctuary.jpg";
 import bird6 from "@/assets/tmatboey-ibis-tour6.jpg";
@@ -73,8 +73,9 @@ const homeFaqs = [
 const featuredTours = [
   ...featuredTourDetails.map((tour, index) => ({
     ...tour,
-    image: [bird1, bird3, bird2][index],
-    imageAlt: ["Wetland birds at Pearaing Biodiversity Conservation Center near Siem Reap", "A falcon perched among leafy branches in Cambodia", "Storks at Prek Toal Waterbird Sanctuary in Cambodia"][index],
+    image: tour.title === "Bengal Florican Grassland Birding" ? bengalFloricanGrasslandBirdAsset.url : [bird1, bengalFloricanGrasslandBirdAsset.url, bird2][index],
+    imageAlt: tour.title === "Bengal Florican Grassland Birding" ? "Bengal Florican standing in grassland" : ["Wetland birds at Pearaing Biodiversity Conservation Center near Siem Reap", "Bengal Florican standing in grassland", "Storks at Prek Toal Waterbird Sanctuary in Cambodia"][index],
+    imageCredit: tour.title === "Bengal Florican Grassland Birding" ? "Photo source: Google" : undefined,
     price: `$${index === 0 ? 116 : tour.pricePerPerson} per person`,
   })),
   { title: "Kampong Phluk & Tonle Sap Wetlands", description: "Bird the flooded forest and lotus wetlands, then visit a traditional stilted village.", image: kampongPhlukAsset.url, duration: "Half day", price: "$165 per person" },
@@ -241,8 +242,11 @@ const Homepage = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 auto-rows-fr">
             {featuredTours.map((tour) => (
               <Card key={tour.title} className="group rounded-lg overflow-hidden flex flex-col border-border shadow-card motion-safe:hover:-translate-y-1 motion-safe:transition-all motion-safe:duration-300 hover:shadow-float">
-                <div className="aspect-[3/2] shrink-0 overflow-hidden">
+                <div className="relative aspect-[3/2] shrink-0 overflow-hidden">
                   <LazyImage src={tour.image} alt={"imageAlt" in tour ? tour.imageAlt : tour.title} aspectRatio="aspect-[3/2]" className="w-full motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500" />
+                  {"imageCredit" in tour && tour.imageCredit && (
+                    <span className="absolute top-3 right-3 bg-background/90 text-foreground text-xs px-2 py-1 rounded">{tour.imageCredit}</span>
+                  )}
                 </div>
                 <CardContent className="p-6 flex flex-col flex-1">
                   <h3 className="font-serif text-2xl leading-tight font-semibold text-primary mb-3 sm:min-h-[3.75rem]">{tour.title}</h3>
