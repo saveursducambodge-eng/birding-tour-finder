@@ -22,6 +22,7 @@ import prekToalNestingWaterbirds from "@/assets/prek-toal-biosphere-nesting-wate
 import keoSeimaMondulkiriHills from "@/assets/keo-seima-mondulkiri-dak-dam-hills.jpg.asset.json";
 import russeyTrebForest from "@/assets/russey-treb-forest.jpg.asset.json";
 import westernSiemPangLandscape from "@/assets/western-siem-pang-landscape.jpg.asset.json";
+import phnomPenhTailorbird from "@/assets/phnom-penh-cambodian-tailorbird.jpg.asset.json";
 import kratieMekongDolphins from "@/assets/kratie-mekong-dolphins.jpg.asset.json";
 import heroPondHeronLilies from "@/assets/hero-pond-heron-lilies.jpg.asset.json";
 import heroGlossyIbises from "@/assets/hero-glossy-ibises.jpg.asset.json";
@@ -104,7 +105,7 @@ const destinations = [
   { name: "Russey Treb", image: russeyTrebForest.url },
   { name: "Kratie", image: kratieMekongDolphins.url },
   { name: "Keo Seima, Mondulkiri", image: keoSeimaMondulkiriHills.url },
-  { name: "Phnom Penh & Surrounding Wetlands", image: heroPondHeronLilies.url },
+  { name: "Phnom Penh & Surrounding Wetlands", image: phnomPenhTailorbird.url },
 ];
 
 const team = [
