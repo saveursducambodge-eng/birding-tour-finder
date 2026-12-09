@@ -20,6 +20,7 @@ import heroMoon6 from "@/assets/hero-moon/hero-moon-6.jpg.asset.json";
 import heroPaintedStorksFlight from "@/assets/hero-painted-storks-flight.jpg.asset.json";
 import prekToalNestingWaterbirds from "@/assets/prek-toal-biosphere-nesting-waterbirds.jpg.asset.json";
 import keoSeimaMondulkiriHills from "@/assets/keo-seima-mondulkiri-dak-dam-hills.jpg.asset.json";
+import russeyTrebForest from "@/assets/russey-treb-forest.jpg.asset.json";
 import heroPondHeronLilies from "@/assets/hero-pond-heron-lilies.jpg.asset.json";
 import heroGlossyIbises from "@/assets/hero-glossy-ibises.jpg.asset.json";
 import kampongPhlukAsset from "@/assets/kampong-phluk-heron-lilies.jpg.asset.json";
@@ -98,7 +99,7 @@ const destinations = [
   { name: "Siem Reap & Angkor", image: angkorWatSunset },
   { name: "Prek Toal Biosphere Reserve", image: prekToalNestingWaterbirds.url },
   { name: "Western Siem Pang", image: heroGlossyIbises.url },
-  { name: "Russey Treb", image: heroMoon4.url },
+  { name: "Russey Treb", image: russeyTrebForest.url },
   { name: "Kratie", image: heroMoon5.url },
   { name: "Keo Seima, Mondulkiri", image: keoSeimaMondulkiriHills.url },
   { name: "Phnom Penh & Surrounding Wetlands", image: heroPondHeronLilies.url },
