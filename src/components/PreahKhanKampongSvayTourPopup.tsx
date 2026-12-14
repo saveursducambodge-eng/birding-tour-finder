@@ -2,6 +2,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Clock, MapPin, CheckCircle, XCircle, Sun, UtensilsCrossed, Camera, ShieldAlert } from "lucide-react";
 import preahKhanHero from "@/assets/temples/preah-khan-kampong-svay-hero.jpg.asset.json";
+import TourPhoto from "@/components/tour/TourPhoto";
 
 interface PreahKhanKampongSvayTourPopupProps {
   isOpen: boolean;
@@ -14,10 +15,9 @@ const PreahKhanKampongSvayTourPopup = ({ isOpen, onClose }: PreahKhanKampongSvay
       <DialogContent className="max-w-4xl max-h-[90vh] p-0">
         <ScrollArea className="max-h-[90vh]">
           <div className="relative">
-            <img
+            <TourPhoto
               src={preahKhanHero.url}
               alt="Preah Khan Kampong Svay moss-covered Angkorian temple ruins in jungle"
-              className="w-full h-64 md:h-80 object-cover"
               loading="lazy"
             />
           </div>

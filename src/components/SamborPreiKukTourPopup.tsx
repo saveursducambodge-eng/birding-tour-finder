@@ -2,6 +2,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Clock, MapPin, Users, Star, Utensils, CloudSun, CheckCircle, XCircle, Lightbulb, Camera, Backpack, BadgeDollarSign } from "lucide-react";
 import samborPreiKukAsset from "@/assets/temples/sambor-prei-kuk-hero.jpg.asset.json";
+import TourPhoto from "@/components/tour/TourPhoto";
 
 interface SamborPreiKukTourPopupProps {
   isOpen: boolean;
@@ -14,7 +15,7 @@ const SamborPreiKukTourPopup = ({ isOpen, onClose }: SamborPreiKukTourPopupProps
       <DialogContent className="max-w-4xl max-h-[90vh] p-0">
         <ScrollArea className="max-h-[90vh]">
           <div className="relative">
-            <img src={samborPreiKukAsset.url} alt="Sambor Prei Kuk ancient pre-Angkorian temple ruins in jungle" className="w-full h-64 md:h-80 object-cover" loading="lazy" />
+            <TourPhoto src={samborPreiKukAsset.url} alt="Sambor Prei Kuk ancient pre-Angkorian temple ruins in jungle" loading="lazy" />
           </div>
           <div className="px-6 pt-4">
             <DialogHeader>

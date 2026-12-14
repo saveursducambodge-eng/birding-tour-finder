@@ -22,6 +22,7 @@ import beTreed916_2 from "@/assets/be-treed-9-16-2.jpg.asset.json";
 import beTreed916_3 from "@/assets/be-treed-9-16-3.jpg.asset.json";
 import beTreed916_4 from "@/assets/be-treed-9-16-4.jpg.asset.json";
 import TourAccordionSection from "@/components/tour/TourAccordionSection";
+import TourPhoto from "@/components/tour/TourPhoto";
 import halfDayPearaingWaterbirds from "@/assets/half-day-pearaing-waterbirds.jpg.asset.json";
 interface Tour {
   id: number;
@@ -59,7 +60,7 @@ interface TourDetailsPopupProps {
 }
 // The "Know more" details fill the whole window so more tour information shows at once.
 const FULL_WINDOW_DIALOG =
-  "tour-dialog left-0 top-0 translate-x-0 translate-y-0 max-w-none w-full h-full max-h-none rounded-none sm:rounded-none overflow-y-auto";
+  "tour-dialog auto-rows-max left-0 top-0 translate-x-0 translate-y-0 max-w-none w-full h-full max-h-none rounded-none sm:rounded-none overflow-y-auto";
 const TourDetailsPopup = ({
   tour,
   isOpen,
@@ -72,8 +73,8 @@ const TourDetailsPopup = ({
     return <Dialog open={isOpen} onOpenChange={onClose}>
         <DialogContent className={FULL_WINDOW_DIALOG}>
         {tour.image && ![2, 3].includes(tour.id) && (
-          <div className="h-[28vh] min-h-[180px] max-h-[320px] overflow-hidden rounded-lg">
-            <img src={tour.image} alt={tour.title} className="w-full h-full object-cover" />
+          <div className="overflow-hidden rounded-lg">
+            <TourPhoto src={tour.image} alt={tour.title} className="rounded-lg" />
           </div>
         )}
         <DialogHeader>
@@ -271,8 +272,8 @@ const TourDetailsPopup = ({
     return <Dialog open={isOpen} onOpenChange={onClose}>
         <DialogContent className={FULL_WINDOW_DIALOG}>
         {tour.image && ![2, 3].includes(tour.id) && (
-          <div className="h-[28vh] min-h-[180px] max-h-[320px] overflow-hidden rounded-lg">
-            <img src={tour.image} alt={tour.title} className="w-full h-full object-cover" />
+          <div className="overflow-hidden rounded-lg">
+            <TourPhoto src={tour.image} alt={tour.title} className="rounded-lg" />
           </div>
         )}
         <DialogHeader>
@@ -375,14 +376,14 @@ The surrounding dry grasslands are home to many species, including Small and Blu
             {/* Tour Overview */}
             <div>
               {tour.id === 4 && (
-                <div className="grid grid-cols-4 gap-2 mb-4 max-w-2xl">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 max-w-2xl items-start">
                   {[atts916_1, atts916_2, atts916_3, atts916_4].map((asset, i) => (
-                    <div key={i} className="aspect-[3/4] overflow-hidden rounded-lg">
-                      <img
+                    <div key={i} className="overflow-hidden rounded-lg">
+                      <TourPhoto
                         src={asset.url}
                         alt={`Ang Trapaeng Thmor Sarus Crane Reserve photo ${i + 1}`}
                         loading="lazy"
-                        className="w-full h-full object-cover"
+                        className="rounded-lg"
                       />
                     </div>
                   ))}
@@ -601,8 +602,8 @@ The surrounding dry grasslands are home to many species, including Small and Blu
   return <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className={FULL_WINDOW_DIALOG}>
         {tour.image && ![2, 3].includes(tour.id) && (
-          <div className="relative h-[28vh] min-h-[180px] max-h-[320px] overflow-hidden rounded-lg">
-            <img src={tour.image} alt={tour.title} className="w-full h-full object-cover" />
+          <div className="relative overflow-hidden rounded-lg">
+            <TourPhoto src={tour.image} alt={tour.title} className="rounded-lg" />
             {tour.imageCredit && (
               <span className="absolute bottom-3 right-3 bg-background/90 text-foreground text-xs px-2 py-1 rounded">
                 {tour.imageCredit}
@@ -611,22 +612,22 @@ The surrounding dry grasslands are home to many species, including Small and Blu
           </div>
         )}
         {tour.id === 2 && (
-          <div className="h-[28vh] min-h-[180px] max-h-[320px] overflow-hidden rounded-lg">
-            <img
+          <div className="overflow-hidden rounded-lg">
+            <TourPhoto
               src={prekToalWaterbirdSanctuaryAsset.url}
               alt="Prek Toal Waterbird Sanctuary"
               loading="lazy"
-              className="w-full h-full object-cover"
+              className="rounded-lg"
             />
           </div>
         )}
         {tour.id === 3 && (
-          <div className="h-[28vh] min-h-[180px] max-h-[320px] overflow-hidden rounded-lg">
-            <img
+          <div className="overflow-hidden rounded-lg">
+            <TourPhoto
               src={kohKerWoodpeckersAsset.url}
               alt="Koh Ker and Beng Mealea"
               loading="lazy"
-              className="w-full h-full object-cover"
+              className="rounded-lg"
             />
           </div>
         )}
@@ -679,7 +680,7 @@ The surrounding dry grasslands are home to many species, including Small and Blu
                 if (tour.id === 1 && index === 1) {
                   return (
                     <div key={index} className="space-y-3">
-                      <img
+                      <TourPhoto
                         src={halfDayPearaingWaterbirds.url}
                         alt="Waterbirds at Pearaing Biodiversity Conservation Center"
                         loading="lazy"
@@ -753,14 +754,14 @@ The surrounding dry grasslands are home to many species, including Small and Blu
 
           {tour.id === 5 && (
             <>
-              <div className="grid grid-cols-4 gap-2 max-w-2xl">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-2xl items-start">
                 {[angkorWat916_1, angkorWat916_2, angkorWat916_3, angkorWat916_4].map((asset, i) => (
-                  <div key={i} className="aspect-[3/4] overflow-hidden rounded-lg">
-                    <img
+                  <div key={i} className="overflow-hidden rounded-lg">
+                    <TourPhoto
                       src={asset.url}
                       alt={`Full Birding and Angkor Wat Temple Tour photo ${i + 1}`}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="rounded-lg"
                     />
                   </div>
                 ))}
@@ -800,14 +801,14 @@ The surrounding dry grasslands are home to many species, including Small and Blu
 
           {tour.id === 6 && (
             <>
-              <div className="grid grid-cols-4 gap-2 max-w-2xl">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-2xl items-start">
                 {[russeyTrep916_1, russeyTrep916_2, russeyTrep916_3, russeyTrep916_4].map((asset, i) => (
-                  <div key={i} className="aspect-[3/4] overflow-hidden rounded-lg">
-                    <img
+                  <div key={i} className="overflow-hidden rounded-lg">
+                    <TourPhoto
                       src={asset.url}
                       alt={`Russey Trep Bengal Florican Grassland photo ${i + 1}`}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="rounded-lg"
                     />
                   </div>
                 ))}
@@ -847,14 +848,14 @@ The surrounding dry grasslands are home to many species, including Small and Blu
 
           {tour.id === 7 && (
             <>
-              <div className="grid grid-cols-4 gap-2 max-w-2xl">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-2xl items-start">
                 {[beTreed916_1, beTreed916_2, beTreed916_3, beTreed916_4].map((asset, i) => (
-                  <div key={i} className="aspect-[3/4] overflow-hidden rounded-lg">
-                    <img
+                  <div key={i} className="overflow-hidden rounded-lg">
+                    <TourPhoto
                       src={asset.url}
                       alt={`Be Treed Adventure photo ${i + 1}`}
                       loading="lazy"
-                      className="w-full h-full object-cover"
+                      className="rounded-lg"
                     />
                   </div>
                 ))}

@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/Navigation";
 import TourDetailsPopup from "@/components/TourDetailsPopup";
+import TourPhoto from "@/components/tour/TourPhoto";
 import giantIbisImage from "@/assets/tmatboey-ibis.jpg";
 import heroImage from "@/assets/hero-cambodia-jungle.jpg";
 import birdTourHeroAsset from "@/assets/tours-hero-vultures.jpg.asset.json";
@@ -97,15 +98,13 @@ const TourImageSlider = ({ images, alt }: { images: string[]; alt: string }) => 
   }, [images.length]);
 
   return (
-    <div className="relative aspect-[16/10] overflow-hidden group/slider">
-      {images.map((img, i) => (
-        <img
-          key={i}
-          src={img}
-          alt={`${alt} ${i + 1}`}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${i === current ? 'opacity-100' : 'opacity-0'}`}
-        />
-      ))}
+    <div className="relative overflow-hidden group/slider">
+      <TourPhoto
+        key={images[current]}
+        src={images[current]}
+        alt={`${alt} ${current + 1}`}
+        className="transition-opacity duration-500"
+      />
       <button onClick={prev} aria-label="Previous photo" className="absolute left-1 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white rounded-full p-1 opacity-0 group-hover/slider:opacity-100 transition-opacity z-10">
         <ChevronLeft className="w-4 h-4" />
       </button>
@@ -603,11 +602,10 @@ const ToursPage = () => {
         {featuredPearaing && (
           <Card className="max-w-4xl mx-auto overflow-hidden border-sage-light hover:border-nature-sage transition-all duration-300 hover:shadow-xl">
             <div className="grid md:grid-cols-2">
-              <div className="relative aspect-[16/10] md:aspect-auto md:min-h-[300px] overflow-hidden">
-                <img
+              <div className="relative self-start overflow-hidden">
+                <TourPhoto
                   src={featuredPearaing.image}
                   alt="Painted storks and other waterbirds at the Pearaing Biodiversity Conservation Center"
-                  className="absolute inset-0 w-full h-full object-cover"
                 />
                 <span className="absolute top-3 left-3 z-20 bg-nature-gold text-nature-forest text-xs font-semibold tracking-wider px-3 py-1.5 rounded shadow-md pointer-events-none">
                   FEATURED TOUR
@@ -672,8 +670,8 @@ const ToursPage = () => {
                 {tour.images && tour.images.length > 1 ? (
                   <TourImageSlider images={tour.images} alt={tour.title} />
                 ) : tour.image ? (
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <img src={tour.image} alt={tour.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300 border-double opacity-100 border-0" />
+                  <div className="relative overflow-hidden">
+                    <TourPhoto src={tour.image} alt={tour.title} className="opacity-100" />
                   </div>
                 ) : null}
                 {tour.imageCredit && (

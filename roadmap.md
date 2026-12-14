@@ -1,4 +1,5 @@
 # Homepage iconic birds update
+- [x] Show full, naturally proportioned photos on all tour cards and detail views; verify desktop, tablet, and mobile without changing booking or content.
 - [x] Add the Bengal Florican and Kampong Khleang Stilt House Village card immediately after the half-day Bengal Florican tour, using the existing card design.
 - [x] Set the new combined tour's price to $315 per person.
 - [x] Fill in the new combined tour's detailed itinerary after the owner supplies it.

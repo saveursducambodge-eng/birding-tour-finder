@@ -5,6 +5,7 @@ interface LazyImageProps {
   alt: string;
   className?: string;
   aspectRatio?: string;
+  imageClassName?: string;
   onClick?: () => void;
 }
 const LazyImage = ({
@@ -12,6 +13,7 @@ const LazyImage = ({
   alt,
   className,
   aspectRatio = "aspect-square",
+  imageClassName = "w-full h-full object-cover",
   onClick
 }: LazyImageProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -37,7 +39,7 @@ const LazyImage = ({
           <img 
             src={src} 
             alt={alt} 
-            className="w-full h-full object-cover"
+            className={imageClassName}
             onLoad={() => setIsLoaded(true)}
           />
         </>}

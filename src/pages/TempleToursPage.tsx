@@ -22,6 +22,7 @@ import PhnomPenhTourPopup from "@/components/PhnomPenhTourPopup";
 import TenDayGrandTourPopup from "@/components/TenDayGrandTourPopup";
 import FifteenDayGrandTourPopup from "@/components/FifteenDayGrandTourPopup";
 import SamborPreiKukTourPopup from "@/components/SamborPreiKukTourPopup";
+import TourPhoto from "@/components/tour/TourPhoto";
 
 import angkorWatImg from "@/assets/temples/angkor-wat.jpg";
 import angkorSunriseImg from "@/assets/temples/angkor-wat-sunrise.jpg";
@@ -313,14 +314,12 @@ const TempleToursPage = () => {
                 }
                 return (
                   <Card key={temple.name} className="overflow-hidden group hover:shadow-lg transition-shadow duration-300">
-                    <div className="relative overflow-hidden aspect-[4/3]">
-                      <img
+                    <div className="relative overflow-hidden">
+                      <TourPhoto
                         src={temple.image}
                         alt={temple.name}
                         loading="lazy"
-                        width={640}
-                        height={512}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="transition-transform duration-500"
                       />
                       {durationLabel && (
                         <span className="absolute bottom-3 left-3 z-20 bg-[#d9722e] text-white text-xs font-semibold tracking-wider px-3 py-1.5 rounded shadow-md pointer-events-none">
