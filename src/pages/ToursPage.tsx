@@ -15,7 +15,6 @@ import paintedStorksHeroAsset from "@/assets/tours-hero-painted-storks.jpg.asset
 import heroPaintedStorksFlightAsset from "@/assets/hero-painted-storks-flight.jpg.asset.json";
 import heroPondHeronLiliesAsset from "@/assets/hero-pond-heron-lilies.jpg.asset.json";
 import heroGlossyIbisesAsset from "@/assets/hero-glossy-ibises.jpg.asset.json";
-import kampongPhlukHeronLiliesAsset from "@/assets/kampong-phluk-heron-lilies.jpg.asset.json";
 import phnomKroamMarshLandAsset from "@/assets/phnom-kroam-marsh-land-birding-v2.jpg.asset.json";
 import pearaingPaintedStorksAsset from "@/assets/pearaing-painted-storks-flock.jpg.asset.json";
 import pearaingOpenbillStorksFlightAsset from "@/assets/pearaing-openbill-storks-flight.jpg.asset.json";
@@ -170,36 +169,6 @@ export const tours = [{
     weather: "Hot and humid conditions expected near the lake.",
     food: "Breakfast or snack included.",
     thingsToBring: "Hat, sunglasses, sunscreen, insect repellent, and a camera"
-  }, {
-    id: 1.5,
-    title: "Half Day Birding at Kampong Phluk and\u00a0Traditional Stilt Houses village.",
-    description: "Kampong Phluk Floating Village. Kampong\u00A0Phluk is one of Cambodia's most fascinating lakeside communities, located about 35\u00A0km southeast of Siem Reap on the edge of Tonle Sap Lake, the largest freshwater lake in Southeast Asia. It offers visitors a chance to experience a traditional way of life that has depended on fishing and the seasonal rhythm of the lake for generations\n\nA Village Built Above the Water\nAlthough often called a \"floating village,\" Kampong Phluk is actually a stilt village. Nearly all the houses, schools, and pagodas are built on wooden stilts 6–9 metres high to cope with the dramatic rise and fall of Tonle Sap Lake each year. During the rainy season (May–October), the water rises to the doorsteps of the houses, making the village appear to float. In the dry season (November–April), the stilts are fully visible, and visitors can walk beneath the towering homes.\n\nLife on Tonle Sap Lake\n\nFishing is the main source of income for most families in Kampong Phluk. As the seasons change, so does daily life. During the wet season, people travel almost everywhere by boat. In the dry season, roads become accessible, and many families also grow vegetables or farm the exposed land around the village. Tourism has become an important additional source of income for residents.\n\nFlooded Mangrove Forest\n\n\n\nOne of Kampong Phluk's biggest attractions is its beautiful seasonally flooded mangrove forest. During the high-water season, visitors can take a small paddle boat through peaceful waterways beneath the trees. The forest is home to fish, birds, and other wildlife, creating a quiet and relaxing experience away from the busy temples of Angkor\n\nExperience a rewarding half-day birding excursion to Kampong Phluk, one of the most authentic Traditional Stilt House villages on the Tonle Sap Great Lake. The tour combines birding along the flooded forest edges, village waterways, and open lake with a glimpse of daily life in a stilt-house community. In the early morning, the wetland edges will be birding for herons, egrets, cormorants, kingfishers, swallows, and waterbirds, while the flooded forest provides close views of woodpeckers, bulbuls, and raptors. After birding, enjoy a relaxed boat ride through the village to see local life before returning to Siem Reap by midday.",
-    duration: "Half Day (6 hours)",
-    difficulty: "Easy",
-    groupSize: "2 people",
-    price: "$165 Per Person",
-    image: kampongPhlukHeronLiliesAsset.url,
-    images: [],
-    category: "cultural",
-    highlights: ["Flooded forest birding", "Floating village visit", "Tonle Sap wetlands", "Morning birding", "Stilt-house community"],
-    rating: 4.7,
-    schedule: {
-      "5:30 AM": "Pick up from your hotel in Siem Reap and transfer to the boat pier at Kampong Phluk",
-      "6:00 AM": "Board a traditional wooden boat and begin birding along the flooded forest edge and waterways",
-      "7:30 AM": "Continue birding near the ricefield and pond, watching for kingfishers, herons, egrets, swallows, and raptors",
-      "9:00 AM": "Take a break with a simple packed breakfast on the boat or at a local stilt-house",
-      "9:30 AM": "Cruise through Kampong Phluk floating village to observe daily life, fishing activities and stilted homes",
-      "10:30 AM": "Return to the boat pier and transfer back to Siem Reap",
-      "11:30 AM": "Arrive back at your hotel"
-    },
-    birdSpecies: ["Spot-billed Pelican", "Painted Stork", "Asian Openbill", "Oriental Darter", "Little Cormorant", "Indian Cormorant", "Great Cormorant", "Grey Heron", "Purple Heron", "Great Egret", "Little Egret", "Cattle Egret", "Black-crowned Night Heron", "White-breasted Waterhen", "Purple Swamphen", "Common Moorhen", "Bronze-winged Jacana", "Pheasant-tailed Jacana", "White-throated Kingfisher", "Common Kingfisher", "Pied Kingfisher", "Black-capped Kingfisher", "Brown Shrike", "Barn Swallow", "Red-rumped Swallow", "Asian Palm Swift", "Oriental Reed Warbler", "Plain-backed Sparrow", "Asian Golden Weaver", "Baya Weaver", "Yellow-vented Bulbul", "Black-collared Starling", "Greater Racket-tailed Drongo"],
-    included: ["All transport from Siem Reap and return", "English-speaking birding guide", "Boat ride through Kampong Phluk village and flooded forest", "Bottled drinking water", "Packed breakfast"],
-    notIncluded: ["International flights", "Travel insurance", "Entry visa", "Alcoholic and soft drinks", "Tips and gratuities", "Personal expenses"],
-    bestSeason: "November to April (Peak: December-March) when water levels are favourable and morning bird activity is highest. Tours available year-round.",
-    physicalEffort: "Easy. Mostly birding from a boat with short walks on wooden walkways and village paths. Suitable for all fitness levels.",
-    weather: "Hot and humid conditions expected near the lake. The morning is usually cooler, and afternoon heat can be intense. A hat, sunscreen and water are recommended.",
-    food: "Packed breakfast is included. No other meals are provided on this short tour.",
-    thingsToBring: "Hat, sunglasses, sunscreen, insect repellent, binoculars, and a camera"
   }, {
     id: 1.6,
     title: "Half Day Birding at Phnom Kroam Marsh Land",
