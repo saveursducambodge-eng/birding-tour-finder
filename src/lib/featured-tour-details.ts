@@ -1,6 +1,6 @@
 export const featuredTourDetails = [
   {
-    title: "Half-Day Birding at Pearaing",
+    title: "Half-Day Birding at Pearaing Biodiversity Conservation Center",
     description: "Discover the rich wetland birdlife of Pearaing Biodiversity Conservation Center, located just 20 minutes from Siem Reap. Enjoy a rewarding birdwatching experience with opportunities to observe more than 50 wetland bird species.",
     duration: "Half day",
     pricePerPerson: 144,
