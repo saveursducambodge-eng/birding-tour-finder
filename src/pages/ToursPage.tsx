@@ -36,7 +36,7 @@ const TourImageSlider = ({ images, alt }: { images: string[]; alt: string }) => 
   }, [images.length]);
 
   return (
-    <div className="relative aspect-[3/2] overflow-hidden bg-nature-sage-pale group/slider">
+    <div className="relative aspect-[3/2] overflow-hidden bg-stone-100 group/slider">
       <TourPhoto
         key={images[current]}
         src={images[current]}
@@ -145,7 +145,7 @@ const ToursPage = () => {
       </section>
 
       {/* Introduction */}
-      <section className="py-12 sm:py-16 lg:py-20 px-4 max-w-6xl mx-auto">
+      <section className="py-8 sm:py-10 lg:py-12 px-4 max-w-6xl mx-auto">
         <div className="text-center mb-8 sm:mb-10 lg:mb-12">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-nature-forest mb-4 sm:mb-6">
             Cambodia Birding Adventures
@@ -230,7 +230,7 @@ const ToursPage = () => {
                 {tour.images && tour.images.length > 1 ? (
                   <TourImageSlider images={tour.images} alt={tour.imageAlt ?? tour.title} />
                 ) : tour.image ? (
-                  <div className="relative aspect-[3/2] overflow-hidden bg-nature-sage-pale">
+                  <div className="relative aspect-[3/2] overflow-hidden bg-stone-100">
                     <TourPhoto src={tour.image} alt={tour.imageAlt ?? tour.title} variant="card" className="opacity-100" />
                   </div>
                 ) : null}
@@ -247,7 +247,7 @@ const ToursPage = () => {
               </div>
               
               <CardContent className="flex flex-1 flex-col p-6">
-                <h3 className="font-serif text-xl text-nature-forest mb-2 line-clamp-2">
+                <h3 className="font-serif text-xl text-nature-forest mb-2 md:min-h-[5.25rem]">
                   {tour.title}
                 </h3>
                 <p className="text-gray-600 mb-4 line-clamp-3">

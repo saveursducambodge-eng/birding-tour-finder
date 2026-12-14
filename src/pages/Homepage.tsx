@@ -217,18 +217,18 @@ const Homepage = () => {
       </section>
 
       {/* Featured birding experiences */}
-      <section id="birding-tours" aria-labelledby="birding-tours-heading" className="py-16 lg:py-20 px-4 bg-secondary/50">
+      <section id="birding-tours" aria-labelledby="birding-tours-heading" className="py-12 lg:py-14 px-4 bg-secondary/50">
         <div className="container mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-8">
             <h2 id="birding-tours-heading" className="font-serif text-3xl sm:text-4xl font-semibold text-primary mb-4">Birding Tours in Cambodia</h2>
             <p className="text-muted-foreground">
               Short trips from Siem Reap or full days out on the Tonle Sap – here are the tours our guests ask for most.
             </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 auto-rows-fr">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
             {featuredTours.map((tour) => (
               <Card key={tour.title} className="group rounded-lg overflow-hidden flex flex-col border-border shadow-card motion-safe:hover:-translate-y-1 motion-safe:transition-all motion-safe:duration-300 hover:shadow-float">
-                <div className="relative shrink-0 overflow-hidden bg-nature-sage-pale">
+                <div className="relative shrink-0 overflow-hidden bg-stone-100">
                   <LazyImage src={tour.image} alt={"imageAlt" in tour ? tour.imageAlt : tour.title} aspectRatio="aspect-[3/2]" imageClassName="block h-full w-full object-contain object-center" className="w-full" />
                   {"imageCredit" in tour && tour.imageCredit && (
                     <span className="absolute top-3 right-3 bg-background/90 text-foreground text-xs px-2 py-1 rounded">{tour.imageCredit}</span>
@@ -284,9 +284,9 @@ const Homepage = () => {
       </section>
 
       {/* Birding destinations */}
-      <section className="py-16 lg:py-20 px-4 bg-secondary/50">
+      <section className="py-12 lg:py-14 px-4 bg-secondary/50">
         <div className="container mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-8">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-primary mb-4">Birding Destinations</h2>
             <p className="text-muted-foreground">
               Lakeside wetlands, dry northern forests and the hills of the east – each place has its own birds.

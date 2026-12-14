@@ -313,11 +313,12 @@ const TempleToursPage = () => {
                   durationLabel = "1 DAY";
                 }
                 return (
-                  <Card key={temple.name} className="overflow-hidden group hover:shadow-lg transition-shadow duration-300">
-                    <div className="relative overflow-hidden">
+                  <Card key={temple.name} className="flex h-full flex-col overflow-hidden group hover:shadow-lg transition-shadow duration-300">
+                    <div className="relative aspect-[3/2] overflow-hidden bg-stone-100">
                       <TourPhoto
                         src={temple.image}
                         alt={temple.name}
+                        variant="card"
                         loading="lazy"
                         className="transition-transform duration-500"
                       />
@@ -327,7 +328,7 @@ const TempleToursPage = () => {
                         </span>
                       )}
                     </div>
-                    <CardContent className="p-5">
+                    <CardContent className="flex flex-1 flex-col p-5">
                       <h3 className="font-serif text-xl font-semibold text-foreground mb-1">
                         {temple.name}
                       </h3>
@@ -335,7 +336,7 @@ const TempleToursPage = () => {
                         <MapPin className="w-3.5 h-3.5" />
                         <span>{temple.location}</span>
                       </div>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
+                      <p className="flex-1 text-muted-foreground text-sm leading-relaxed">
                         {temple.description}
                       </p>
                       <div className="flex flex-wrap gap-3 mt-3 text-muted-foreground text-xs">
