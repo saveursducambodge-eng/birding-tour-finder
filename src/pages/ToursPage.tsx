@@ -124,11 +124,11 @@ const ToursPage = () => {
         <div className="relative z-10 container mx-auto px-4 sm:px-8">
           <div className="max-w-2xl text-primary-foreground">
             <h1 className="font-serif font-bold leading-[1.05] mb-4 animate-fade-in">
-              <span className="block text-5xl sm:text-6xl lg:text-7xl text-nature-gold">Our Birding</span>
-              <span className="block text-5xl sm:text-6xl lg:text-7xl text-nature-gold">Tours</span>
+              <span className="block text-5xl sm:text-6xl lg:text-7xl text-nature-gold">Cambodia Birding Tours</span>
+              <span className="block text-5xl sm:text-6xl lg:text-7xl text-nature-gold">Explore 16 Birding Hotspots</span>
             </h1>
             <p className="text-xl sm:text-2xl font-medium leading-snug">
-              Join our local guides to explore some of Cambodia&rsquo;s best birdwatching spots. We offer half-day, full-day and multi-day tours through wetlands, forests and the Cambodian countryside.
+              Explore Cambodia’s birdlife with our experienced local bird guides. We offer half-day, full-day, and multi-day birding tours to 16 different birdwatching sites across the country. Whether you are new to birdwatching or looking for rare and special species, we can help you find the right trip for your interests and travel plans.
             </p>
           </div>
         </div>
