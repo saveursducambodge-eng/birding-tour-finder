@@ -228,8 +228,8 @@ const Homepage = () => {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 auto-rows-fr">
             {featuredTours.map((tour) => (
               <Card key={tour.title} className="group rounded-lg overflow-hidden flex flex-col border-border shadow-card motion-safe:hover:-translate-y-1 motion-safe:transition-all motion-safe:duration-300 hover:shadow-float">
-                <div className="relative shrink-0 overflow-hidden">
-                  <LazyImage src={tour.image} alt={"imageAlt" in tour ? tour.imageAlt : tour.title} aspectRatio="aspect-auto" imageClassName="block h-auto w-full object-contain" className="w-full" />
+                <div className="relative shrink-0 overflow-hidden bg-nature-sage-pale">
+                  <LazyImage src={tour.image} alt={"imageAlt" in tour ? tour.imageAlt : tour.title} aspectRatio="aspect-[3/2]" imageClassName="block h-full w-full object-contain object-center" className="w-full" />
                   {"imageCredit" in tour && tour.imageCredit && (
                     <span className="absolute top-3 right-3 bg-background/90 text-foreground text-xs px-2 py-1 rounded">{tour.imageCredit}</span>
                   )}
