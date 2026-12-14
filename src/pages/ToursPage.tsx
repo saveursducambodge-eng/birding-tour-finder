@@ -321,7 +321,7 @@ export const tours = [{
     duration: "Full Day (11 hours)",
     difficulty: "Easy",
     groupSize: "2 people",
-    price: "$240 Per Person",
+    price: "$244 Per Person",
     image: prekToalWaterbirdSanctuary,
     images: [prekToalWaterbirdSanctuary],
     category: "water",
