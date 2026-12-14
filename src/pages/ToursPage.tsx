@@ -253,6 +253,20 @@ export const tours = [{
     food: "Packed breakfast included on the morning option. No meals on the afternoon option.",
     thingsToBring: "Hat, sunglasses, sunscreen, insect repellent, binoculars, and a camera"
   }, {
+    id: 2.55,
+    title: "Bengal Florican and Kampong Khleang Stilt House Village",
+    description: "Combine birding at Bengal Florican Grassland with a visit to Kampong Khleang Stilt House Village. Contact us for the itinerary and tour details.",
+    duration: "Duration on request",
+    difficulty: "To be confirmed",
+    groupSize: "Group size on request",
+    price: "Price on request",
+    image: bengalFloricanGrasslandBirdAsset.url,
+    imageCredit: "Photo source: Google",
+    images: [],
+    category: "cultural",
+    highlights: ["Bengal Florican Grassland", "Kampong Khleang", "Stilt House Village"],
+    rating: undefined,
+  }, {
     id: 2.6,
     title: "Half-Day Morning Birding at Sarus Crane Conservation Area",
     description: "The Ang Trapaeng Thmor Sarus Crane Conservation Area is one of the best places in Cambodia to see the magnificent Sarus Crane, the world's tallest flying bird. Located about 120 km northwest of Siem Reap in Banteay Meanchey Province, this large reservoir and wetland is an important refuge for birds and wildlife.\n\nOriginally built during the Khmer Empire in the 12th century as a huge water reservoir, Ang Trapaeng Thmor is now a protected conservation area covering more than 12,000 hectares of wetlands, rice fields, and flooded grasslands. It provides food and shelter for many resident and migratory birds.\n\nEnjoy a half-day morning birding trip to the Sarus Crane Conservation Area, one of the best places in Cambodia to see the world's tallest flying bird. The area is made up of rice fields and shallow wetlands on the Tonle Sap floodplain, creating ideal habitat for Sarus Cranes and many other wetland birds.\n\nWe leave early in the morning to arrive as the cranes leave their overnight roosts and fly out to feed. The cool morning air and soft sunrise light provide excellent conditions for birdwatching and photography.\n\nIn addition to the Target Sarus Crane, we hope to see Pied Harrier, Eastern Marsh Harrier, Black Kite, Brown Wood Owl, Spotted Owlet, Black-winged Kite, herons, egrets, and a variety of other grassland and wetland birds before returning to Siem Reap.",
