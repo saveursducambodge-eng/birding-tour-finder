@@ -24,6 +24,8 @@ export interface Tour {
   price: string;
   image?: string;
   imageAlt?: string;
+  /** CSS object-position for cropped card thumbnails, e.g. "50% 30%" to keep a bird in frame. */
+  imagePosition?: string;
   imageCredit?: string;
   images?: string[];
   category: string;

@@ -231,7 +231,7 @@ const ToursPage = () => {
                   <TourImageSlider images={tour.images} alt={tour.imageAlt ?? tour.title} />
                 ) : tour.image ? (
                   <div className="relative aspect-[3/2] overflow-hidden bg-stone-100">
-                    <TourPhoto src={tour.image} alt={tour.imageAlt ?? tour.title} variant="card" className="opacity-100" />
+                    <TourPhoto src={tour.image} alt={tour.imageAlt ?? tour.title} variant="card" className="opacity-100" style={tour.imagePosition ? { objectPosition: tour.imagePosition } : undefined} />
                   </div>
                 ) : null}
                 {tour.imageCredit && (

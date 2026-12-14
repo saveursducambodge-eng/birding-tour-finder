@@ -27,7 +27,7 @@ const TourPhoto = ({
       decoding={decoding}
       {...props}
       className={cn(
-        "block object-contain",
+        variant === "card" ? "block object-cover object-center" : "block object-contain",
         variant === "natural" && "h-auto w-full",
         variant === "card" && "h-full w-full",
         variant === "detail" && "mx-auto h-auto max-h-[250px] w-auto max-w-full sm:max-h-[350px] lg:max-h-[400px]",
