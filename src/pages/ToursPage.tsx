@@ -346,7 +346,7 @@ export const tours = [{
     duration: "​Full Day (12.5 hours)",
     difficulty: "Easy",
     groupSize: "2 people",
-    price: "$245 Per Person",
+    price: "$219 Per Person",
     image: kohKerWoodpeckers,
     images: [kohKerWoodpeckers],
     category: "cultural",
