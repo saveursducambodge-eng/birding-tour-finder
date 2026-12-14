@@ -404,7 +404,7 @@ export const tours = [{
     duration: "​Full Day (12.5 hours)",
     difficulty: "Easy",
     groupSize: "2-8 people",
-    price: "$195 Per Person",
+    price: "$17 Per Person",
     image: bird5,
     category: "cultural",
     highlights: ["Angkor Wat sunrise", "Forest Wagtail", "White-throated Rock Thrush", "Hainan Blue Flycatcher", "Ta Prohm Temple", "50+ bird species", "Bayon Temple"],
