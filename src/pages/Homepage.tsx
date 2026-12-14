@@ -86,7 +86,7 @@ const featuredTours = [
   })),
   { title: "Kampong Phluk & Tonle Sap Wetlands", description: "Bird the flooded forest and lotus wetlands, then visit a traditional stilted village.", image: kampongPhlukAsset.url, duration: "Half day", price: "$165 per person" },
   { title: "Koh Ker and Beng Mealea Forest Birding", description: "Ancient temples and forest birding with White-rumped Falcon and 8 woodpecker species.", image: kohKerImage, duration: "Full day", price: "$245 per person" },
-  { title: "Angkor Wat Birding Tour", description: "Combine sunrise at Angkor Wat with forest birding and temple exploration.", image: angkorWatSunset, duration: "Full day", price: "$195 per person" },
+  { title: "Angkor Wat Birding Tour", description: "Combine sunrise at Angkor Wat with forest birding and temple exploration.", image: angkorWatSunset, duration: "Full day", price: "$171 per person" },
 ];
 
 const whyChoose = [
