@@ -259,7 +259,7 @@ export const tours = [{
     duration: "Half Day (6 hours)",
     difficulty: "Easy",
     groupSize: "2 people",
-    price: "$255 Per Person",
+    price: "$234 Per Person",
     image: sarusCraneHalfDay,
     images: [sarusCraneHalfDay],
     category: "water",
