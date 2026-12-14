@@ -259,7 +259,7 @@ export const tours = [{
     duration: "Duration on request",
     difficulty: "To be confirmed",
     groupSize: "Group size on request",
-    price: "Price on request",
+    price: "$315 Per Person",
     image: bengalFloricanGrasslandBirdAsset.url,
     imageCredit: "Photo source: Google",
     images: [],
