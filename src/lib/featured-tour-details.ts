@@ -6,7 +6,7 @@ export const featuredTourDetails = [
     pricePerPerson: 144,
   },
   {
-    title: "Bengal Florican Grassland Birding",
+    title: "Bengal Florican Grassland Birding Tours",
     description: "Explore Cambodia's seasonal grasslands in search of the critically endangered Bengal Florican. Discover this unique habitat and observe other fascinating grassland bird species with experienced local birding guides.",
     duration: "Half day",
     pricePerPerson: 255,
