@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,39 +25,32 @@ import beTreed916_4 from "@/assets/be-treed-9-16-4.jpg.asset.json";
 import TourAccordionSection from "@/components/tour/TourAccordionSection";
 import TourPhoto from "@/components/tour/TourPhoto";
 import halfDayPearaingWaterbirds from "@/assets/half-day-pearaing-waterbirds.jpg.asset.json";
-interface Tour {
-  id: number;
-  title: string;
-  description: string;
-  duration: string;
-  difficulty: string;
-  groupSize: string;
-  price: string;
-  image?: string;
-  imageCredit?: string;
-  category: string;
-  highlights: string[];
-  rating: number;
-  schedule?: Record<string, string>;
-  birdSpecies?: string[];
-  included?: string[];
-  notIncluded?: string[];
-  bestSeason?: string;
-  physicalEffort?: string;
-  accommodation?: string;
-  weather?: string;
-  food?: string;
-  thingsToBring?: string;
-  isInformational?: boolean;
-  additionalInfo?: {
-    food?: string;
-    whatToBring?: string;
-  };
-}
+import type { Tour } from "@/data/tours";
+
+const angTrapaengThmorGallery = [
+  { src: atts916_1.url, alt: "Two Sarus Cranes walking through golden grassland at Ang Trapaeng Thmor" },
+  { src: atts916_2.url, alt: "A Barn Owl flying above the Ang Trapaeng Thmor reserve" },
+  { src: atts916_3.url, alt: "A raptor perched in a tree at Ang Trapaeng Thmor" },
+  { src: atts916_4.url, alt: "A bee-eater perched on a slender branch at Ang Trapaeng Thmor" },
+];
+const angkorWatGallery = [
+  { src: angkorWat916_1.url, alt: "Sunrise behind the towers of Angkor Wat" },
+  { src: angkorWat916_2.url, alt: "A Common Kingfisher perched on a branch near Angkor Wat" },
+  { src: angkorWat916_3.url, alt: "Macaques resting on stone ruins in the Angkor forest" },
+  { src: angkorWat916_4.url, alt: "A Forest Wagtail walking across the forest floor at Angkor" },
+];
+const beTreedGallery = [
+  { src: beTreed916_1.url, alt: "A wooden stilt lodge surrounded by forest at Be Treed Adventure" },
+  { src: beTreed916_2.url, alt: "A woodpecker clinging to a tree trunk at Be Treed Adventure" },
+  { src: beTreed916_3.url, alt: "A raised treehouse among tall trees at Be Treed Adventure" },
+  { src: beTreed916_4.url, alt: "Birds flying between leafy branches at Be Treed Adventure" },
+];
+
 interface TourDetailsPopupProps {
   tour: Tour | null;
   isOpen: boolean;
   onClose: () => void;
+  mode?: "dialog" | "page";
 }
 // The "Know more" details fill the whole window so more tour information shows at once.
 const FULL_WINDOW_DIALOG =
@@ -64,24 +58,39 @@ const FULL_WINDOW_DIALOG =
 const TourDetailsPopup = ({
   tour,
   isOpen,
-  onClose
+  onClose,
+  mode = "dialog"
 }: TourDetailsPopupProps) => {
   if (!tour) return null;
 
+  const renderContainer = (children: ReactNode) => mode === "page" ? (
+    <main className="mx-auto w-full max-w-6xl space-y-6 px-4 pb-12 sm:px-8">
+      {children}
+    </main>
+  ) : (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className={FULL_WINDOW_DIALOG}>{children}</DialogContent>
+    </Dialog>
+  );
+  const renderHeading = (children: ReactNode) => mode === "page" ? (
+    <h1 className="font-serif text-2xl text-primary">{children}</h1>
+  ) : (
+    <DialogHeader>
+      <DialogTitle className="font-serif text-2xl text-primary">{children}</DialogTitle>
+    </DialogHeader>
+  );
+
   // Special handling for informational content
   if (tour.isInformational && tour.title === "Bird Watching Itinerary in Cambodia: 19-Day Tours - Rare Bird Species") {
-    return <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className={FULL_WINDOW_DIALOG}>
+    return renderContainer(<>
         {tour.image && ![2, 3].includes(tour.id) && (
           <div className="overflow-hidden rounded-lg">
-            <TourPhoto src={tour.image} alt={tour.title} className="rounded-lg" />
+            <TourPhoto
+                        variant="detail"
+                        fullScreen credit={tour.imageCredit} src={tour.image} alt={tour.imageAlt ?? tour.title} className="rounded-lg" />
           </div>
         )}
-        <DialogHeader>
-            <DialogTitle className="font-serif text-2xl text-primary">
-              Bird Watching Itinerary in Cambodia: 19-Day Tours - Rare Bird Species
-            </DialogTitle>
-        </DialogHeader>
+        {renderHeading("Bird Watching Itinerary in Cambodia: 19-Day Tours - Rare Bird Species")}
           
           <div className="space-y-6 prose prose-sm max-w-none">
             <h3 className="text-green-600 font-semibold text-lg">Rare Bird Itinerary in Cambodia</h3>
@@ -263,24 +272,20 @@ const TourDetailsPopup = ({
               </div>
             </div>
           </div>
-        </DialogContent>
-      </Dialog>;
+        </>);
   }
 
   // Special handling for Ang Trapaeng Thmor tour (ID 4)
   if (tour.id === 4) {
-    return <Dialog open={isOpen} onOpenChange={onClose}>
-        <DialogContent className={FULL_WINDOW_DIALOG}>
+    return renderContainer(<>
         {tour.image && ![2, 3].includes(tour.id) && (
           <div className="overflow-hidden rounded-lg">
-            <TourPhoto src={tour.image} alt={tour.title} className="rounded-lg" />
+            <TourPhoto
+                        variant="detail"
+                        fullScreen credit={tour.imageCredit} src={tour.image} alt={tour.imageAlt ?? tour.title} className="rounded-lg" />
           </div>
         )}
-        <DialogHeader>
-          <DialogTitle className="font-serif text-2xl text-primary">
-            {tour.title}
-          </DialogTitle>
-        </DialogHeader>
+        {renderHeading(tour.title)}
           
           <div className="space-y-6">
             {/* Introduction */}
@@ -377,11 +382,13 @@ The surrounding dry grasslands are home to many species, including Small and Blu
             <div>
               {tour.id === 4 && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 max-w-2xl items-start">
-                  {[atts916_1, atts916_2, atts916_3, atts916_4].map((asset, i) => (
-                    <div key={i} className="overflow-hidden rounded-lg">
+                  {angTrapaengThmorGallery.map(({ src, alt }) => (
+                    <div key={src} className="overflow-hidden rounded-lg">
                       <TourPhoto
-                        src={asset.url}
-                        alt={`Ang Trapaeng Thmor Sarus Crane Reserve photo ${i + 1}`}
+                        variant="detail"
+                        fullScreen
+                        src={src}
+                        alt={alt}
                         loading="lazy"
                         className="rounded-lg"
                       />
@@ -596,14 +603,14 @@ The surrounding dry grasslands are home to many species, including Small and Blu
               </Button>
             </div>
           </div>
-        </DialogContent>
-      </Dialog>;
+        </>);
   }
-  return <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className={FULL_WINDOW_DIALOG}>
+  return renderContainer(<>
         {tour.image && ![2, 3].includes(tour.id) && (
           <div className="relative overflow-hidden rounded-lg">
-            <TourPhoto src={tour.image} alt={tour.title} className="rounded-lg" />
+            <TourPhoto
+                        variant="detail"
+                        fullScreen credit={tour.imageCredit} src={tour.image} alt={tour.imageAlt ?? tour.title} className="rounded-lg" />
             {tour.imageCredit && (
               <span className="absolute bottom-3 right-3 bg-background/90 text-foreground text-xs px-2 py-1 rounded">
                 {tour.imageCredit}
@@ -614,8 +621,10 @@ The surrounding dry grasslands are home to many species, including Small and Blu
         {tour.id === 2 && (
           <div className="overflow-hidden rounded-lg">
             <TourPhoto
+                        variant="detail"
+                        fullScreen
               src={prekToalWaterbirdSanctuaryAsset.url}
-              alt="Prek Toal Waterbird Sanctuary"
+              alt={tour.imageAlt ?? "Prek Toal Waterbird Sanctuary"}
               loading="lazy"
               className="rounded-lg"
             />
@@ -624,18 +633,16 @@ The surrounding dry grasslands are home to many species, including Small and Blu
         {tour.id === 3 && (
           <div className="overflow-hidden rounded-lg">
             <TourPhoto
+                        variant="detail"
+                        fullScreen
               src={kohKerWoodpeckersAsset.url}
-              alt="Koh Ker and Beng Mealea"
+              alt={tour.imageAlt ?? "Koh Ker and Beng Mealea"}
               loading="lazy"
               className="rounded-lg"
             />
           </div>
         )}
-        <DialogHeader>
-          <DialogTitle className="font-serif text-2xl text-primary">
-            {tour.title}
-          </DialogTitle>
-        </DialogHeader>
+        {renderHeading(tour.title)}
         
         <div className="space-y-6">
 
@@ -681,8 +688,10 @@ The surrounding dry grasslands are home to many species, including Small and Blu
                   return (
                     <div key={index} className="space-y-3">
                       <TourPhoto
+                        variant="detail"
+                        fullScreen
                         src={halfDayPearaingWaterbirds.url}
-                        alt="Waterbirds at Pearaing Biodiversity Conservation Center"
+                        alt="Painted Storks and other waterbirds behind branches at Pearaing"
                         loading="lazy"
                         className="w-32 h-auto sm:w-40 rounded-lg shadow-md"
                       />
@@ -755,11 +764,13 @@ The surrounding dry grasslands are home to many species, including Small and Blu
           {tour.id === 5 && (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-2xl items-start">
-                {[angkorWat916_1, angkorWat916_2, angkorWat916_3, angkorWat916_4].map((asset, i) => (
-                  <div key={i} className="overflow-hidden rounded-lg">
+{angkorWatGallery.map(({ src, alt }) => (
+                  <div key={src} className="overflow-hidden rounded-lg">
                     <TourPhoto
-                      src={asset.url}
-                      alt={`Full Birding and Angkor Wat Temple Tour photo ${i + 1}`}
+                      variant="detail"
+                      fullScreen
+                      src={src}
+                      alt={alt}
                       loading="lazy"
                       className="rounded-lg"
                     />
@@ -805,6 +816,8 @@ The surrounding dry grasslands are home to many species, including Small and Blu
                 {[russeyTrep916_1, russeyTrep916_2, russeyTrep916_3, russeyTrep916_4].map((asset, i) => (
                   <div key={i} className="overflow-hidden rounded-lg">
                     <TourPhoto
+                        variant="detail"
+                        fullScreen
                       src={asset.url}
                       alt={`Russey Trep Bengal Florican Grassland photo ${i + 1}`}
                       loading="lazy"
@@ -849,11 +862,13 @@ The surrounding dry grasslands are home to many species, including Small and Blu
           {tour.id === 7 && (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-2xl items-start">
-                {[beTreed916_1, beTreed916_2, beTreed916_3, beTreed916_4].map((asset, i) => (
-                  <div key={i} className="overflow-hidden rounded-lg">
+{beTreedGallery.map(({ src, alt }) => (
+                  <div key={src} className="overflow-hidden rounded-lg">
                     <TourPhoto
-                      src={asset.url}
-                      alt={`Be Treed Adventure photo ${i + 1}`}
+                      variant="detail"
+                      fullScreen
+                      src={src}
+                      alt={alt}
                       loading="lazy"
                       className="rounded-lg"
                     />
@@ -1005,7 +1020,6 @@ The surrounding dry grasslands are home to many species, including Small and Blu
             </Button>
           </div>
         </div>
-      </DialogContent>
-    </Dialog>;
+    </>);
 };
 export default TourDetailsPopup;

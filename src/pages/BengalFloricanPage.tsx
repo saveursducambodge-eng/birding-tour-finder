@@ -32,7 +32,7 @@ const BengalFloricanPage = () => (
         body: "Rice intensification and dry-season ploughing are the main threats to Bengal Florican habitat. Community-based conservation agreements pay local farmers to keep traditional grassland management. Tour revenue contributes directly to those agreements.",
       },
     ]}
-    relatedTour={{ label: "Book a Bengal Florican tour", href: "/tours" }}
+    relatedTour={{ label: "Book a Bengal Florican tour", href: "/tours/half-day-bengal-florican" }}
     heroImage={{ url: bengalFloricanHero.url, alt: "Male Bengal Florican in display flight over Tonle Sap grasslands, Cambodia" }}
     jsonLd={{
       "@context": "https://schema.org",

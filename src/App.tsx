@@ -8,6 +8,7 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import Homepage from "./pages/Homepage";
 import AboutPage from "./pages/AboutPage";
 import ToursPage from "./pages/ToursPage";
+import TourDetailPage from "./pages/TourDetailPage";
 import YoungBirdClubPage from "./pages/YoungBirdClubPage";
 import ItinerariesPage from "./pages/ItinerariesPage";
 
@@ -46,6 +47,7 @@ const App = () => (
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/tours" element={<ToursPage />} />
                 <Route path="/tours/young-bird-club" element={<YoungBirdClubPage />} />
+                <Route path="/tours/:slug" element={<TourDetailPage />} />
                 <Route path="/itineraries" element={<ItinerariesPage />} />
                 
                 <Route path="/temple-tours" element={<TempleToursPage />} />

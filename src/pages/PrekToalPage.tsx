@@ -47,7 +47,7 @@ const PrekToalPage = () => (
         answer: "December to April is the main season, with January and February often providing the most active colonies and best photography conditions.",
       },
     ]}
-    relatedTour={{ label: "See the Prek Toal day tour", href: "/tours" }}
+    relatedTour={{ label: "See the Prek Toal day tour", href: "/tours/prek-toal-floating-village" }}
     jsonLd={{
       "@context": "https://schema.org",
       "@type": "TouristAttraction",

@@ -31,7 +31,7 @@ const SarusCranePage = () => (
         body: "Sarus Cranes depend on traditional rice farming and undrained seasonal wetlands. Tour fees support the community-managed reserve at Ang Trapeang Thmor and ranger patrols across key breeding sites.",
       },
     ]}
-    relatedTour={{ label: "Book a Sarus Crane tour", href: "/tours" }}
+    relatedTour={{ label: "Book a Sarus Crane tour", href: "/tours/full-day-ang-trapaeng-thmor" }}
     jsonLd={{
       "@context": "https://schema.org",
       "@type": "Article",

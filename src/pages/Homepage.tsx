@@ -136,26 +136,6 @@ const Homepage = () => {
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Organization",
-            name: "Pearaing Birding Trails",
-            url: "https://pearaing.com/",
-            description:
-              "Community-based birding and temple tours in Cambodia led by certified local guides.",
-            email: "pearaingbirdingtrails@gmail.com",
-            areaServed: "Cambodia",
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "Pearaing Birding Trails",
-            url: "https://pearaing.com/",
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: homeFaqs.map((faq) => ({
               "@type": "Question",
